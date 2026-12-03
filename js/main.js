@@ -54,6 +54,15 @@ const translations = {
         title: "先检查，再放进日历",
         desc: "将会议中的时间安排整理为日历草稿，检查时间与参与人，只保存真正需要的日程。"
       }
+    },
+    workflow: {
+      kicker: "实际使用流程",
+      title: "从手表录音，到手机里的可执行纪要",
+      intro: "按这个顺序整理一场会议，重点标记、转写和后续行动都能对应回原始录音。",
+      step1: "开始录音：在 Apple Watch 上开启独立录音，让 iPhone 留在口袋里。",
+      step2: "标记重点：听到决定、报价或任务分配时，在手表上使用双指互点标记时间点。",
+      step3: "回到 iPhone：查看录音并使用设备端语音识别转写。转写在设备本地完成；音频不会上传到时扣服务器。",
+      step4: "整理下一步：可用本机 Local AI 或你配置的 AI 端点生成纪要，再检查负责人、截止时间和日历安排，只保存确认过的提醒或日历草稿。"
     }
   },
   en: {
@@ -120,6 +129,15 @@ let currentLang = 'zh';
 const appStoreLinks = {
   zh: "https://apps.apple.com/cn/app/%E6%97%B6%E6%89%A3/id6762519498",
   en: "https://apps.apple.com/us/app/wristmark/id6762519498"
+    },
+    workflow: {
+      kicker: "A practical workflow",
+      title: "From a watch recording to meeting notes you can act on",
+      intro: "Use this sequence to keep marked moments, transcription, and follow-up items connected to the original recording.",
+      step1: "Start recording: begin an independent recording on Apple Watch and keep your iPhone in your pocket.",
+      step2: "Mark key moments: when a decision, quote, or task comes up, use the two-finger Double Tap gesture on your watch to add a timestamp.",
+      step3: "Return to iPhone: review the recording and transcribe it with on-device speech recognition. Transcription runs locally; audio is not uploaded to a WristMark server.",
+      step4: "Prepare follow-ups: use on-device Local AI or an endpoint you configured to draft meeting notes. Review owners, due dates, and calendar details, then save only the reminders or calendar drafts you approve."
 };
 
 const pageMeta = {
