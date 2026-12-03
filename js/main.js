@@ -120,6 +120,15 @@ const translations = {
         title: "Review first, then add to your calendar",
         desc: "Turn scheduling details from a meeting into calendar drafts, review the time and attendees, and save only what you need."
       }
+    },
+    workflow: {
+      kicker: "A practical workflow",
+      title: "From a watch recording to meeting notes you can act on",
+      intro: "Use this sequence to keep marked moments, transcription, and follow-up items connected to the original recording.",
+      step1: "Start recording: begin an independent recording on Apple Watch and keep your iPhone in your pocket.",
+      step2: "Mark key moments: when a decision, quote, or task comes up, use the two-finger Double Tap gesture on your watch to add a timestamp.",
+      step3: "Return to iPhone: review the recording and transcribe it with on-device speech recognition. Transcription runs locally; audio is not uploaded to a WristMark server.",
+      step4: "Prepare follow-ups: use on-device Local AI or an endpoint you configured to draft meeting notes. Review owners, due dates, and calendar details, then save only the reminders or calendar drafts you approve."
     }
   }
 };
