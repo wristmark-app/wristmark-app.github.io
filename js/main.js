@@ -142,8 +142,8 @@ const appStoreLinks = {
 
 const pageMeta = {
   zh: {
-    title: "时扣 WristMark - 手腕录音、离线转写与会议行动整理",
-    description: "专为开会、听课打造的私密会议助手。抬腕录音，标记重点，本地离线转写，并将会议纪要整理为提醒与日历草稿。"
+    title: "时扣 WristMark — Apple Watch 会议录音与离线转写",
+    description: "时扣 WristMark 是 Apple Watch 与 iPhone 配套的会议录音 App：在手表上录音并标记重点，在 iPhone 本地离线转写、整理纪要与后续行动。"
   },
   en: {
     title: "WristMark - Wrist Recording, Offline Transcription, and Actionable Meeting Notes",
