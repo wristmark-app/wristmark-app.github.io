@@ -1,7 +1,7 @@
 const translations = {
   zh: {
     nav: {
-      brand: "时扣 (WristMark)",
+      brand: "时扣",
       support: "获得支持",
       download: "下载",
       privacy: "隐私安全"
@@ -63,6 +63,20 @@ const translations = {
       step2: "标记重点：听到决定、报价或任务分配时，在手表上使用双指互点标记时间点。",
       step3: "回到 iPhone：查看录音并使用设备端语音识别转写。转写在设备本地完成；音频不会上传到时扣服务器。",
       step4: "整理下一步：可用本机 Local AI 或你配置的 AI 端点生成纪要，再检查负责人、截止时间和日历安排，只保存确认过的提醒或日历草稿。"
+    },
+    otherApps: {
+      title: "更多应用"
+    },
+    footer: {
+      privacy: "隐私政策",
+      terms: "使用条款",
+      support: "应用支持",
+      allProducts: "全部产品与开源项目"
+    },
+    crossPromo: {
+      ariaLabel: "由 HDDevTeam 打造的其他工具",
+      heading: "更多 HDDevTeam 应用",
+      links: '<a href="https://scriptpace.github.io/">稿随</a> · <a href="https://inspiration-draft.github.io/">灵感树洞</a> · <a href="https://displayset.github.io/">DisplayPreset</a>'
     }
   },
   en: {
@@ -129,6 +143,20 @@ const translations = {
       step2: "Mark key moments: when a decision, quote, or task comes up, use the two-finger Double Tap gesture on your watch to add a timestamp.",
       step3: "Return to iPhone: review the recording and transcribe it with on-device speech recognition. Transcription runs locally; audio is not uploaded to a WristMark server.",
       step4: "Prepare follow-ups: use on-device Local AI or an endpoint you configured to draft meeting notes. Review owners, due dates, and calendar details, then save only the reminders or calendar drafts you approve."
+    },
+    otherApps: {
+      title: "Explore our other apps"
+    },
+    footer: {
+      privacy: "Privacy Policy",
+      terms: "Terms of Use",
+      support: "Support",
+      allProducts: "All products and open-source projects"
+    },
+    crossPromo: {
+      ariaLabel: "More tools from HDDevTeam",
+      heading: "More apps from HDDevTeam",
+      links: '<a href="https://scriptpace.github.io/">ScriptPace</a> · <a href="https://inspiration-draft.github.io/">InspirationDraft</a> · <a href="https://displayset.github.io/">DisplayPreset</a>'
     }
   }
 };
@@ -142,10 +170,12 @@ const appStoreLinks = {
 
 const pageMeta = {
   zh: {
+    siteName: "时扣 WristMark",
     title: "时扣 WristMark — Apple Watch 会议录音与离线转写",
     description: "时扣 WristMark 是 Apple Watch 与 iPhone 配套的会议录音 App：在手表上录音并标记重点，在 iPhone 本地离线转写、整理纪要与后续行动。"
   },
   en: {
+    siteName: "WristMark",
     title: "WristMark - Wrist Recording, Offline Transcription, and Actionable Meeting Notes",
     description: "A private meeting companion for iPhone and your watch. Record from your wrist, mark key moments, transcribe offline, and turn meeting notes into reminders and calendar drafts."
   }
@@ -181,14 +211,36 @@ const featureImages = {
   }
 };
 
+const featureImageAlt = {
+  zh: {
+    watch: "手表录音首页",
+    privacy: "会议详情界面",
+    merge: "手表录音中界面",
+    import: "私有 AI 设置界面"
+  },
+  en: {
+    watch: "Apple Watch recording screen",
+    privacy: "Meeting details screen",
+    merge: "Apple Watch recording in progress",
+    import: "Private AI settings screen"
+  }
+};
+
+const brandIconAlt = {
+  zh: "时扣图标",
+  en: "WristMark app icon"
+};
+
 function toggleLang() {
   currentLang = currentLang === 'zh' ? 'en' : 'zh';
-  document.getElementById('lang-btn').innerText = currentLang === 'zh' ? 'English' : '中文';
+  document.getElementById('lang-btn').innerText = currentLang === 'zh' ? 'English' : 'Chinese';
   document.documentElement.lang = currentLang === 'zh' ? 'zh-Hans' : 'en';
   applyTranslations();
   updateMeta();
   updateImages();
   updateAppStoreLinks();
+  updateAppDirectoryLanguage();
+  updateCrossPromoLanguage();
 }
 
 function applyTranslations() {
@@ -214,6 +266,11 @@ function applyTranslations() {
 }
 
 function updateImages() {
+  const brandIcon = document.querySelector('[data-brand-icon]');
+  if (brandIcon) {
+    brandIcon.alt = brandIconAlt[currentLang];
+  }
+
   const outputFolder = currentLang === 'zh' ? 'zh-Hans' : 'en';
   document.querySelectorAll('[data-workflow-image]').forEach((img) => {
     const index = Number(img.dataset.workflowImage);
@@ -224,15 +281,26 @@ function updateImages() {
   document.querySelectorAll('[data-feature-image]').forEach((img) => {
     const key = img.dataset.featureImage;
     img.src = featureImages[currentLang][key];
+    img.alt = featureImageAlt[currentLang][key];
   });
+}
+
+function setMetaContent(selector, content) {
+  const meta = document.querySelector(selector);
+  if (meta) {
+    meta.setAttribute('content', content);
+  }
 }
 
 function updateMeta() {
   document.title = pageMeta[currentLang].title;
-  const metaDescription = document.querySelector('meta[name="description"]');
-  if (metaDescription) {
-    metaDescription.setAttribute('content', pageMeta[currentLang].description);
-  }
+  setMetaContent('meta[name="description"]', pageMeta[currentLang].description);
+  setMetaContent('meta[property="og:site_name"]', pageMeta[currentLang].siteName);
+  setMetaContent('meta[property="og:title"]', pageMeta[currentLang].title);
+  setMetaContent('meta[property="og:description"]', pageMeta[currentLang].description);
+  setMetaContent('meta[property="og:locale"]', currentLang === 'zh' ? 'zh_CN' : 'en_US');
+  setMetaContent('meta[name="twitter:title"]', pageMeta[currentLang].title);
+  setMetaContent('meta[name="twitter:description"]', pageMeta[currentLang].description);
 }
 
 function updateAppStoreLinks() {
@@ -241,10 +309,41 @@ function updateAppStoreLinks() {
   });
 }
 
+function updateAppDirectoryLanguage() {
+  document.querySelectorAll('[data-app-language]').forEach((element) => {
+    element.hidden = element.dataset.appLanguage !== currentLang;
+  });
+
+  document.querySelectorAll('[data-app-url-zh][data-app-url-en]').forEach((link) => {
+    link.href = currentLang === 'zh' ? link.dataset.appUrlZh : link.dataset.appUrlEn;
+  });
+}
+
+function updateCrossPromoLanguage() {
+  const host = document.getElementById('hddevteam-cross-promo');
+  if (!host) return;
+
+  host.dataset.lang = currentLang === 'zh' ? 'zh-Hans' : 'en';
+  host.setAttribute('aria-label', translations[currentLang].crossPromo.ariaLabel);
+  if (host.dataset.mounted !== 'true') return;
+
+  const script = Array.from(document.scripts).find((item) =>
+    item.src === 'https://hddevteam.github.io/assets/js/cross-promo.js'
+  );
+  if (!script) return;
+
+  delete host.dataset.mounted;
+  const replacement = document.createElement('script');
+  replacement.src = script.src;
+  replacement.defer = true;
+  script.replaceWith(replacement);
+}
+
 // Init
 document.addEventListener('DOMContentLoaded', () => {
   applyTranslations();
   updateMeta();
   updateImages();
   updateAppStoreLinks();
+  updateAppDirectoryLanguage();
 });

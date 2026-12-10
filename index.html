@@ -3,7 +3,7 @@
 <head>
   <meta name="color-scheme" content="light dark">
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>时扣 WristMark — Apple Watch 会议录音与离线转写</title>
   <meta name="description" content="时扣 WristMark 是 Apple Watch 与 iPhone 配套的会议录音 App：在手表上录音并标记重点，在 iPhone 本地离线转写、整理纪要与后续行动。">
   <!-- CSS -->
@@ -26,6 +26,31 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://wristmark-app.github.io/#website",
+        "url": "https://wristmark-app.github.io/",
+        "name": "时扣 WristMark",
+        "inLanguage": ["zh-Hans", "en"]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://wristmark-app.github.io/#software",
+        "name": "时扣 WristMark",
+        "alternateName": "WristMark",
+        "url": "https://wristmark-app.github.io/",
+        "description": "时扣 WristMark 是 Apple Watch 与 iPhone 配套的会议录音 App：在手表上录音并标记重点，在 iPhone 本地离线转写、整理纪要与后续行动。",
+        "applicationCategory": "ProductivityApplication",
+        "operatingSystem": "iOS, watchOS",
+        "downloadUrl": "https://apps.apple.com/cn/app/%E6%97%B6%E6%89%A3/id6762519498"
+      }
+    ]
+  }
+  </script>
   <meta name="google-site-verification" content="MsABpYk28iS9AmftrLQE2RpmlSaZcOFVWwh1-s5Cs7k" />
   <meta name="msvalidate.01" content="1291839334BA1672DC26E8190052CEB3" />
 </head>
@@ -33,9 +58,9 @@
 
   <!-- Navigation -->
   <nav class="navbar" id="site-nav">
-    <div style="font-weight: 700; letter-spacing: -0.02em; font-size: 1.2rem; display: flex; align-items: center; gap: 0.5rem;">
-      <img src="icons/variants/AppIcon_Default.svg" alt="WristMark Icon" style="width: 28px; height: 28px; border-radius: 6px;">
-      <span class="text-gradient" data-i18n="nav.brand">时扣 (WristMark)</span>
+    <div class="navbar-brand" style="font-weight: 700; letter-spacing: -0.02em; font-size: 1.2rem; display: flex; align-items: center; gap: 0.5rem;">
+      <img src="icons/variants/AppIcon_Default.svg" alt="时扣图标" data-brand-icon style="width: 28px; height: 28px; border-radius: 6px;">
+      <span class="text-gradient" data-i18n="nav.brand">时扣</span>
     </div>
     <div class="nav-links" style="display: flex; gap: 1rem; align-items: center;">
       <a href="support.html" data-i18n="nav.support">获得支持</a>
@@ -135,8 +160,8 @@
     </div>
 
     <!-- Actionable Follow-up Feature -->
-    <div class="bento-card bento-item-large" style="display: flex; align-items: center; gap: 2rem;">
-      <div style="flex:1;">
+    <div class="bento-card bento-item-large feature-action-card">
+      <div class="feature-action-content">
         <span class="card-tag" style="color: var(--color-tag-import); display:flex; align-items:center; gap:0.3rem;"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg> <span data-i18n="features.import.tag">会议行动整理</span></span>
         <h2 data-i18n="features.import.title" style="font-size: 2rem; margin-bottom: 0.5rem;">从纪要到下一步行动</h2>
         <p style="color: var(--color-text-secondary); font-size: 0.95rem;" data-i18n="features.import.desc">
@@ -180,19 +205,141 @@
     </ol>
   </section>
 
+  <section class="app-directory" aria-labelledby="app-directory-title">
+    <h2 class="app-directory-title" id="app-directory-title" data-i18n="otherApps.title">更多应用</h2>
+    <ul class="app-directory-list">
+      <!-- APP DIRECTORY GENERATED START -->
+      <li class="app-directory-item">
+        <div class="app-directory-identity">
+          <img class="app-directory-icon" src="/assets/apps/lexisprig.png" alt="" width="56" height="56" loading="lazy" decoding="async" data-app-icon>
+          <div>
+            <h3>
+              <span lang="zh-Hans" data-app-language="zh">拾词贴</span>
+              <span lang="en" data-app-language="en" hidden>LexiSprig</span>
+            </h3>
+            <p>
+              <span lang="zh-Hans" data-app-language="zh">拍下日常场景，把画面中的事物变成英、日、中文词卡和场景短文，帮你在真实语境中积累表达。</span>
+              <span lang="en" data-app-language="en" hidden>Turn everyday scenes into multilingual word cards, short stories, and example sentences.</span>
+            </p>
+          </div>
+        </div>
+        <a class="app-directory-link" href="https://lexisprig-app.github.io/" data-app-directory-link data-app-url-zh="https://lexisprig-app.github.io/" data-app-url-en="https://lexisprig-app.github.io/">
+          <span lang="zh-Hans" data-app-language="zh">访问拾词贴官网</span>
+          <span lang="en" data-app-language="en" hidden>Visit LexiSprig</span>
+        </a>
+      </li>
+      <li class="app-directory-item">
+        <div class="app-directory-identity">
+          <img class="app-directory-icon" src="/assets/apps/displaypreset.png" alt="" width="56" height="56" loading="lazy" decoding="async" data-app-icon>
+          <div>
+            <h3>
+              <span lang="zh-Hans" data-app-language="zh">DisplayPreset</span>
+              <span lang="en" data-app-language="en" hidden>DisplayPreset</span>
+            </h3>
+            <p>
+              <span lang="zh-Hans" data-app-language="zh">在 macOS 本机保存并一键恢复已连接显示器的配置。</span>
+              <span lang="en" data-app-language="en" hidden>Save and restore your connected display configuration on macOS, with one click.</span>
+            </p>
+          </div>
+        </div>
+        <a class="app-directory-link" href="https://displayset.github.io/zh-hans.html" data-app-directory-link data-app-url-zh="https://displayset.github.io/zh-hans.html" data-app-url-en="https://displayset.github.io/">
+          <span lang="zh-Hans" data-app-language="zh">访问DisplayPreset官网</span>
+          <span lang="en" data-app-language="en" hidden>Visit DisplayPreset</span>
+        </a>
+      </li>
+      <li class="app-directory-item">
+        <div class="app-directory-identity">
+          <img class="app-directory-icon" src="/assets/apps/displaypilot.png" alt="" width="56" height="56" loading="lazy" decoding="async" data-app-icon>
+          <div>
+            <h3>
+              <span lang="zh-Hans" data-app-language="zh">DisplayPilot</span>
+              <span lang="en" data-app-language="en" hidden>DisplayPilot</span>
+            </h3>
+            <p>
+              <span lang="zh-Hans" data-app-language="zh">macOS 窗口布局与应用工作集工具，可保存并恢复多屏窗口环境。</span>
+              <span lang="en" data-app-language="en" hidden>Save and restore window layouts and app workspaces across your Mac displays.</span>
+            </p>
+          </div>
+        </div>
+        <a class="app-directory-link" href="https://displayset.github.io/zh-hans-displaypilot.html" data-app-directory-link data-app-url-zh="https://displayset.github.io/zh-hans-displaypilot.html" data-app-url-en="https://displayset.github.io/displaypilot.html">
+          <span lang="zh-Hans" data-app-language="zh">访问DisplayPilot官网</span>
+          <span lang="en" data-app-language="en" hidden>Visit DisplayPilot</span>
+        </a>
+      </li>
+      <li class="app-directory-item">
+        <div class="app-directory-identity">
+          <img class="app-directory-icon" src="/assets/apps/scriptpace.png" alt="" width="56" height="56" loading="lazy" decoding="async" data-app-icon>
+          <div>
+            <h3>
+              <span lang="zh-Hans" data-app-language="zh">稿随</span>
+              <span lang="en" data-app-language="en" hidden>ScriptPace</span>
+            </h3>
+            <p>
+              <span lang="zh-Hans" data-app-language="zh">本地优先的 Mac 语音跟随提词器，支持 iPhone 排练和 Apple Watch 遥控。</span>
+              <span lang="en" data-app-language="en" hidden>A local-first voice-tracking teleprompter for Mac, with iPhone rehearsal and Apple Watch remote control.</span>
+            </p>
+          </div>
+        </div>
+        <a class="app-directory-link" href="https://scriptpace.github.io/" data-app-directory-link data-app-url-zh="https://scriptpace.github.io/" data-app-url-en="https://scriptpace.github.io/">
+          <span lang="zh-Hans" data-app-language="zh">访问稿随官网</span>
+          <span lang="en" data-app-language="en" hidden>Visit ScriptPace</span>
+        </a>
+      </li>
+      <li class="app-directory-item">
+        <div class="app-directory-identity">
+          <img class="app-directory-icon" src="/assets/apps/beiwen.png" alt="" width="56" height="56" loading="lazy" decoding="async" data-app-icon>
+          <div>
+            <h3>
+              <span lang="zh-Hans" data-app-language="zh">备问</span>
+              <span lang="en" data-app-language="en" hidden>Beiwen</span>
+            </h3>
+            <p>
+              <span lang="zh-Hans" data-app-language="zh">离线优先的应急 AI 助理，可用本地模型进行问答、翻译和图片线索参考。</span>
+              <span lang="en" data-app-language="en" hidden>An offline-first emergency AI assistant for on-device questions, translation, and image-based clues.</span>
+            </p>
+          </div>
+        </div>
+        <a class="app-directory-link" href="https://beiwen-app.github.io/" data-app-directory-link data-app-url-zh="https://beiwen-app.github.io/" data-app-url-en="https://beiwen-app.github.io/">
+          <span lang="zh-Hans" data-app-language="zh">访问备问官网</span>
+          <span lang="en" data-app-language="en" hidden>Visit Beiwen</span>
+        </a>
+      </li>
+      <li class="app-directory-item">
+        <div class="app-directory-identity">
+          <img class="app-directory-icon" src="/assets/apps/inspiration-draft.png" alt="" width="56" height="56" loading="lazy" decoding="async" data-app-icon>
+          <div>
+            <h3>
+              <span lang="zh-Hans" data-app-language="zh">灵感树洞</span>
+              <span lang="en" data-app-language="en" hidden>InspirationDraft</span>
+            </h3>
+            <p>
+              <span lang="zh-Hans" data-app-language="zh">随手留下灵感，准备好时再整理、继续发展。</span>
+              <span lang="en" data-app-language="en" hidden>Capture ideas as they come, then organize and develop them when you’re ready.</span>
+            </p>
+          </div>
+        </div>
+        <a class="app-directory-link" href="https://inspiration-draft.github.io/zh-hans/" data-app-directory-link data-app-url-zh="https://inspiration-draft.github.io/zh-hans/" data-app-url-en="https://inspiration-draft.github.io/">
+          <span lang="zh-Hans" data-app-language="zh">访问灵感树洞官网</span>
+          <span lang="en" data-app-language="en" hidden>Visit InspirationDraft</span>
+        </a>
+      </li>
+      <!-- APP DIRECTORY GENERATED END -->
+    </ul>
+  </section>
+
   <!-- Footer -->
   <nav id="hddevteam-cross-promo" data-current="wristmark" data-picks="scriptpace,inspirationdraft,displaypreset" data-lang="zh-Hans" data-limit="3" aria-label="由 HDDevTeam 打造的其他工具">
-    <p>由 <a href="https://hddevteam.github.io/">HDDevTeam</a> 打造 · 也可看看：</p>
-    <p><a href="https://scriptpace.github.io/">稿随 ScriptPace</a> · <a href="https://inspiration-draft.github.io/">灵感稿 InspirationDraft</a> · <a href="https://displayset.github.io/">DisplayPreset</a></p>
+    <p data-i18n="crossPromo.heading">更多 HDDevTeam 应用</p>
+    <p data-i18n="crossPromo.links"><a href="https://scriptpace.github.io/">稿随</a> · <a href="https://inspiration-draft.github.io/">灵感树洞</a> · <a href="https://displayset.github.io/">DisplayPreset</a></p>
   </nav>
   <script defer src="https://hddevteam.github.io/assets/js/cross-promo.js"></script>
   <footer style="margin-top: 4rem; padding: 3rem 0; border-top: 1px solid var(--color-border); text-align: center;">
-    <div style="display:flex; justify-content:center; gap:1.5rem; margin-bottom: 1.5rem; font-size:0.9rem;">
-      <a href="legal/privacy.html" style="color:var(--color-text-secondary); text-decoration:none;">隐私政策 (Privacy)</a>
-      <a href="legal/terms.html" style="color:var(--color-text-secondary); text-decoration:none;">使用条款 (Terms)</a>
+    <div class="footer-links">
+      <a href="legal/privacy.html" data-i18n="footer.privacy" style="color:var(--color-text-secondary); text-decoration:none;">隐私政策</a>
+      <a href="legal/terms.html" data-i18n="footer.terms" style="color:var(--color-text-secondary); text-decoration:none;">使用条款</a>
       <a href="https://apps.apple.com/cn/app/%E6%97%B6%E6%89%A3/id6762519498" data-app-store-link style="color:var(--color-text-secondary); text-decoration:none;">App Store</a>
-      <a href="support.html" style="color:var(--color-text-secondary); text-decoration:none;">应用支持 (Support)</a>
-      <a href="https://hddevteam.github.io/" style="color:var(--color-text-secondary); text-decoration:none;">全部产品与开源项目 (All products and open-source projects)</a>
+      <a href="support.html" data-i18n="footer.support" style="color:var(--color-text-secondary); text-decoration:none;">应用支持</a>
+      <a href="https://hddevteam.github.io/" data-i18n="footer.allProducts" style="color:var(--color-text-secondary); text-decoration:none;">全部产品与开源项目</a>
     </div>
     <a href="https://smollaunch.com" target="_blank" rel="noopener" style="display:inline-block; margin-bottom:1.5rem;">
       <img src="https://smollaunch.com/badges/launching.svg" alt="WristMark — Launching on Smol Launch" loading="lazy" width="250" height="60">
