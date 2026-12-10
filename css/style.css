@@ -8,6 +8,7 @@
   --color-border: #dce3ec;
   --color-text-primary: #17253a;
   --color-text-secondary: #637188;
+  --color-icon-surface: #17253a;
   --color-accent: #087fe7;
   --color-accent-warm: #a86d14;
   --color-tag-private: #79658a;
@@ -30,6 +31,7 @@
     --color-border: #2a3850;
     --color-text-primary: #f2f5fa;
     --color-text-secondary: #a2aec0;
+    --color-icon-surface: #091120;
     --color-accent: #45a7f5;
     --color-accent-warm: #f2b52b;
     --color-tag-private: #bca6ce;
@@ -52,7 +54,6 @@ body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   margin: 0;
-  overflow-x: hidden;
 }
 
 /* Typography */
@@ -85,6 +86,10 @@ h1, h2, h3, h4 {
   justify-content: space-between;
   align-items: center;
   box-sizing: border-box;
+}
+
+.navbar-brand {
+  min-width: 0;
 }
 
 .nav-links a {
@@ -149,12 +154,23 @@ h1, h2, h3, h4 {
   top: -100px;
   left: 50%;
   transform: translateX(-50%);
-  width: min(1000px, 100vw);
+  width: min(1000px, 100%);
   height: 600px;
   background: radial-gradient(ellipse at center, rgba(168, 109, 20, 0.045) 0%, transparent 62%);
   z-index: -1;
   pointer-events: none;
   filter: blur(24px);
+}
+
+#workflow-preview,
+#features,
+#meeting-workflow,
+.store-preview,
+.bento-container,
+.app-directory,
+#app-directory-title,
+#hddevteam-cross-promo {
+  scroll-margin-top: 7rem;
 }
 
 .hero h1 {
@@ -250,6 +266,90 @@ h1, h2, h3, h4 {
   text-align: center;
 }
 
+.app-directory {
+  max-width: 1200px;
+  margin: 0 auto 2rem;
+  padding: 2rem;
+}
+
+.app-directory-title {
+  margin: 0 auto 1.5rem;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.08;
+  text-align: center;
+}
+
+.app-directory-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.app-directory-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.app-directory-identity {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  align-items: start;
+  gap: 0.875rem;
+  min-width: 0;
+}
+
+.app-directory-icon {
+  display: block;
+  width: 56px;
+  height: 56px;
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: 12px;
+  background: var(--color-icon-surface);
+}
+
+.app-directory-identity > div,
+.app-directory-identity h3,
+.app-directory-identity p {
+  min-width: 0;
+}
+
+.app-directory-item h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.3;
+}
+
+.app-directory-item p {
+  margin: 0.5rem 0 0;
+  color: var(--color-text-secondary);
+}
+
+.app-directory-link {
+  color: var(--color-text-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  white-space: nowrap;
+}
+
+.app-directory-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.app-directory-link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
 /* Bento Grid */
 .bento-container {
   max-width: 1200px;
@@ -280,13 +380,42 @@ h1, h2, h3, h4 {
   grid-column: span 12;
 }
 
-@media (min-width: 768px) {
+.bento-item-medium {
+  grid-column: span 12;
+}
+
+.feature-action-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1.5rem;
+}
+
+.feature-action-content {
+  min-width: 0;
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .bento-item-medium { grid-column: span 6; }
+}
+
+@media (min-width: 1024px) {
   .bento-item-large { grid-column: span 8; }
   .bento-item-medium { grid-column: span 4; }
   .bento-item-full { grid-column: span 12; display: flex; align-items: center; gap: 2rem; }
+  .feature-action-card {
+    flex-direction: row;
+    align-items: center;
+    gap: 2rem;
+  }
+  .feature-action-content { flex: 1; }
 }
 
 @media (max-width: 900px) {
+  .app-directory-list {
+    grid-template-columns: 1fr;
+  }
+
   .store-screenshot-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -294,15 +423,64 @@ h1, h2, h3, h4 {
 
 @media (max-width: 560px) {
   .navbar {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.75rem;
     padding: 0.9rem 1rem;
   }
 
+  .navbar-brand {
+    flex: 1 1 auto;
+  }
+
   .nav-links {
-    gap: 0.6rem !important;
+    flex: 1 0 100%;
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.4rem !important;
   }
 
   .nav-links a {
-    display: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-left: 0;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+
+  .nav-links button {
+    min-height: 44px;
+    padding: 8px 10px !important;
+    white-space: nowrap;
+  }
+
+  .hero {
+    padding: 10rem 1rem 4rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.8rem, 7vw, 2.8rem);
+  }
+
+  .hero p {
+    font-size: 1.05rem;
+  }
+
+  .hero > div {
+    flex-direction: column;
+    align-items: stretch;
+    width: min(100%, 22rem);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero > div > a {
+    box-sizing: border-box;
+    justify-content: center;
+    padding: 0.75rem 0.85rem;
+    font-size: 0.9rem;
+    white-space: nowrap;
   }
 
   .store-preview {
@@ -327,6 +505,21 @@ h1, h2, h3, h4 {
 
   .bento-card {
     padding: 1.4rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-directory {
+    padding: 1rem;
+  }
+
+  .app-directory-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .app-directory-link {
+    justify-self: start;
   }
 }
 
@@ -445,8 +638,15 @@ h1, h2, h3, h4 {
   object-position: top;
 }
 .feature-side-phone {
-  flex: 0 0 min(250px, 34%);
-  margin-top: 0;
+  flex: 0 1 auto;
+  margin: 1.5rem auto 0;
+}
+
+@media (min-width: 1024px) {
+  .feature-side-phone {
+    flex: 0 0 min(250px, 34%);
+    margin: 0;
+  }
 }
 
 .feature-merge-watch {
@@ -467,13 +667,17 @@ footer {
 .footer-links {
   display: flex;
   justify-content: center;
-  gap: 2rem;
-  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  column-gap: 1.5rem;
+  row-gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
 }
 
 .footer-links a {
   color: var(--color-text-secondary);
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .footer-links a:hover {

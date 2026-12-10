@@ -1,0 +1,104 @@
+[
+  {
+    "id": "lexisprig",
+    "name": {
+      "zh": "拾词贴",
+      "en": "LexiSprig"
+    },
+    "description": {
+      "zh": "拍下日常场景，把画面中的事物变成英、日、中文词卡和场景短文，帮你在真实语境中积累表达。",
+      "en": "Turn everyday scenes into multilingual word cards, short stories, and example sentences."
+    },
+    "icon": "/assets/apps/lexisprig.png",
+    "iconSource": "https://lexisprig-app.github.io/icons/app_icon.png",
+    "url": {
+      "zh": "https://lexisprig-app.github.io/",
+      "en": "https://lexisprig-app.github.io/"
+    }
+  },
+  {
+    "id": "displaypreset",
+    "name": {
+      "zh": "DisplayPreset",
+      "en": "DisplayPreset"
+    },
+    "description": {
+      "zh": "在 macOS 本机保存并一键恢复已连接显示器的配置。",
+      "en": "Save and restore your connected display configuration on macOS, with one click."
+    },
+    "icon": "/assets/apps/displaypreset.png",
+    "iconSource": "https://displayset.github.io/assets/displaypreset-icon.png",
+    "url": {
+      "zh": "https://displayset.github.io/zh-hans.html",
+      "en": "https://displayset.github.io/"
+    }
+  },
+  {
+    "id": "displaypilot",
+    "name": {
+      "zh": "DisplayPilot",
+      "en": "DisplayPilot"
+    },
+    "description": {
+      "zh": "macOS 窗口布局与应用工作集工具，可保存并恢复多屏窗口环境。",
+      "en": "Save and restore window layouts and app workspaces across your Mac displays."
+    },
+    "icon": "/assets/apps/displaypilot.png",
+    "iconSource": "https://displayset.github.io/assets/displaypilot-icon.png",
+    "url": {
+      "zh": "https://displayset.github.io/zh-hans-displaypilot.html",
+      "en": "https://displayset.github.io/displaypilot.html"
+    }
+  },
+  {
+    "id": "scriptpace",
+    "name": {
+      "zh": "稿随",
+      "en": "ScriptPace"
+    },
+    "description": {
+      "zh": "本地优先的 Mac 语音跟随提词器，支持 iPhone 排练和 Apple Watch 遥控。",
+      "en": "A local-first voice-tracking teleprompter for Mac, with iPhone rehearsal and Apple Watch remote control."
+    },
+    "icon": "/assets/apps/scriptpace.png",
+    "iconSource": "https://scriptpace.github.io/assets/brand/scriptpace-app-icon.png",
+    "url": {
+      "zh": "https://scriptpace.github.io/",
+      "en": "https://scriptpace.github.io/"
+    }
+  },
+  {
+    "id": "beiwen",
+    "name": {
+      "zh": "备问",
+      "en": "Beiwen"
+    },
+    "description": {
+      "zh": "离线优先的应急 AI 助理，可用本地模型进行问答、翻译和图片线索参考。",
+      "en": "An offline-first emergency AI assistant for on-device questions, translation, and image-based clues."
+    },
+    "icon": "/assets/apps/beiwen.png",
+    "iconSource": "https://beiwen-app.github.io/assets/beiwen/icon/app-icon.png",
+    "url": {
+      "zh": "https://beiwen-app.github.io/",
+      "en": "https://beiwen-app.github.io/"
+    }
+  },
+  {
+    "id": "inspiration-draft",
+    "name": {
+      "zh": "灵感树洞",
+      "en": "InspirationDraft"
+    },
+    "description": {
+      "zh": "随手留下灵感，准备好时再整理、继续发展。",
+      "en": "Capture ideas as they come, then organize and develop them when you’re ready."
+    },
+    "icon": "/assets/apps/inspiration-draft.png",
+    "iconSource": "https://inspiration-draft.github.io/icons/app_icon.png",
+    "url": {
+      "zh": "https://inspiration-draft.github.io/zh-hans/",
+      "en": "https://inspiration-draft.github.io/"
+    }
+  }
+]
