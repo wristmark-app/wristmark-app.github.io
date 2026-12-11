@@ -79,7 +79,7 @@
             "@type": "HowToStep",
             "position": 3,
             "name": "Transcribe speech on iPhone without uploading audio",
-            "text": "Speech-to-text runs locally on iPhone using built-in SpeechTranscriber on iOS 26.0 and later or system speech recognition on iOS 18.0 and later. Audio files are never sent to WristMark servers, and multi-segment recovery runs sequentially or with concurrency throttling."
+            "text": "Speech-to-text runs locally on iPhone. The main app supports iOS 18.0 and later; iOS 26.0 and later additionally enable the live recording entry point and the newer SpeechTranscriber. The iOS 18 path continues to support existing post-recording SFSpeechRecognizer transcription and core features. Audio files are never sent to WristMark servers, and multi-segment recovery runs sequentially or with concurrency throttling."
           },
           {
             "@type": "HowToStep",
@@ -91,7 +91,7 @@
             "@type": "HowToStep",
             "position": 5,
             "name": "Generate summaries with Local AI or your own endpoint",
-            "text": "In Settings under AI Model, download and pass verification for Gemma 4 E2B-it at about 2.59 GB or Gemma 4 E4B-it at about 3.66 GB, or import a compatible .litertlm file to run summaries, smart editing, transcript polishing, and meeting Q&A offline while WristMark stays in the foreground. You can also configure a custom OpenAI-compatible endpoint online, which receives only request text and never audio."
+            "text": "In Settings under AI Model, download and pass verification for Gemma 4 E2B-it at about 2.59 GB or Gemma 4 E4B-it at about 3.66 GB, or import a compatible .litertlm file to run summaries, smart editing, transcript polishing, and single-meeting Q&A offline while WristMark stays in the foreground. Cross-meeting review requires separate data-sharing consent and cloud configuration. You can also configure a custom OpenAI-compatible endpoint online, which receives only request text and never audio."
           }
         ]
       },
@@ -121,7 +121,7 @@
             "name": "Which steps work completely offline and what must be prepared ahead of time?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Watch recording and WatchConnectivity transfer run without internet. iPhone transcription runs locally without uploading audio, though some speech recognition language assets may require a prior iOS download and full offline support on the iOS 18 legacy speech path depends on system speech resources and settings. Transcript translation requires iOS 18.0 or later plus downloading source and target offline language packs online first. Local AI requires downloading or importing a compatible .litertlm model in Settings under AI Model and passing the verification test first, after which summaries, smart editing, polishing, and Q&A run completely offline."
+              "text": "Watch recording and WatchConnectivity transfer run without internet. iPhone transcription runs locally without uploading audio, though some speech recognition language assets may require a prior iOS download and full offline support on the iOS 18 legacy speech path depends on system speech resources and settings. Transcript translation requires iOS 18.0 or later plus downloading source and target offline language packs online first. Local AI requires downloading or importing a compatible .litertlm model in Settings under AI Model and passing the verification test first, after which summaries, smart editing, polishing, and single-meeting Q&A run completely offline. Cross-meeting review is not a local offline feature: it requires at least two completed meetings with transcripts plus data-sharing consent and cloud configuration."
             }
           },
           {
@@ -129,7 +129,7 @@
             "name": "What iOS, watchOS, storage, and memory requirements apply?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "iPhone requires iOS 18.0 or later, with SpeechTranscriber enabled on iOS 26.0 and later. Apple Watch requires watchOS 10.1 or later paired with a compatible iPhone. Local AI requires enough free storage for Gemma 4 E2B-it at about 2.59 GB or Gemma 4 E4B-it at about 3.66 GB plus extra room for extraction and verification, as well as sufficient RAM. Memory-constrained devices should prefer the lighter E2B model or configure a cloud AI endpoint."
+              "text": "The main app supports iOS 18.0 and later. iOS 26.0 and later additionally enable the live recording entry point and the newer SpeechTranscriber, while the iOS 18 path continues to support post-recording SFSpeechRecognizer transcription and core features. Apple Watch requires watchOS 10.1 or later paired with a compatible iPhone. Local AI requires enough free storage for Gemma 4 E2B-it at about 2.59 GB or Gemma 4 E4B-it at about 3.66 GB plus extra room for extraction and verification, as well as sufficient RAM. Memory-constrained devices should prefer the lighter E2B model or configure a cloud AI endpoint."
             }
           },
           {
@@ -204,12 +204,12 @@
         <article class="guide-card">
           <span class="card-tag" style="color: var(--color-tag-private);">3 · Offline Scope</span>
           <h3>On-device speech, pre-downloaded packs, and Local AI</h3>
-          <p>Audio files never leave your devices for WristMark servers. With iOS language resources, offline translation packs, and a tested Local AI model ready, transcription, translation, summaries, polishing, and Q&amp;A all run offline.</p>
+          <p>Audio files never leave your devices for WristMark servers. With iOS language resources, offline translation packs, and a tested Local AI model ready, transcription, translation, summaries, polishing, and single-meeting Q&amp;A run offline. Cross-meeting review requires cloud configuration and data-sharing consent.</p>
         </article>
         <article class="guide-card">
           <span class="card-tag" style="color: var(--color-tag-import);">4 · System Baseline</span>
-          <h3>iOS 18.0 and watchOS 10.1 or later</h3>
-          <p>iPhone needs iOS 18.0 or later, with built-in SpeechTranscriber enabled on iOS 26.0 and later. Apple Watch needs watchOS 10.1 or later. Local AI models start around 2.59 GB to 3.66 GB plus verification space.</p>
+          <h3>Main app supports iOS 18.0+, with watchOS 10.1+</h3>
+          <p>The main app supports iOS 18.0 and later. iOS 26.0 and later additionally enable the live recording entry point and the newer SpeechTranscriber, while the iOS 18 path continues to support post-recording SFSpeechRecognizer transcription and core features. Apple Watch needs watchOS 10.1 or later. Local AI models start around 2.59 GB to 3.66 GB plus verification space.</p>
         </article>
       </div>
     </section>
@@ -299,7 +299,7 @@
             <tr>
               <td data-label="Workflow stage"><strong>3. iPhone speech-to-text</strong></td>
               <td data-label="Offline support"><span class="guide-status-badge">On-device processing</span></td>
-              <td data-label="Prerequisites and behavior">Runs locally on iPhone without uploading audio to WristMark servers. Uses built-in SpeechTranscriber on iOS 26.0 and later, or system speech recognition on iOS 18.0 and later. Some speech languages may need an initial iOS asset download online; on the iOS 18 legacy path, full offline support depends on system speech resources and settings. Batch recovery segments run sequentially or with concurrency throttling.</td>
+              <td data-label="Prerequisites and behavior">Runs locally on iPhone without uploading audio to WristMark servers. The main app supports iOS 18.0 and later. iOS 26.0 and later additionally enable the live recording entry point and the newer SpeechTranscriber. The iOS 18 path continues to support existing post-recording SFSpeechRecognizer transcription. Some speech languages may need an initial iOS asset download online; full offline support depends on system speech resources and settings. Batch recovery segments run sequentially or with concurrency throttling.</td>
             </tr>
             <tr>
               <td data-label="Workflow stage"><strong>4. Transcript translation</strong></td>
@@ -309,10 +309,15 @@
             <tr>
               <td data-label="Workflow stage"><strong>5. Local AI summaries and Q&amp;A</strong></td>
               <td data-label="Offline support"><span class="guide-status-badge">Offline after setup test</span></td>
-              <td data-label="Prerequisites and behavior">Open Settings and AI Model while online to download a model or manually import a compatible .litertlm file, then pass the verification test. Once ready, summaries, smart editing, transcript polishing, and meeting Q&amp;A run offline while WristMark stays in the foreground on iPhone.</td>
+              <td data-label="Prerequisites and behavior">Open Settings and AI Model while online to download a model or manually import a compatible .litertlm file, then pass the verification test. Once ready, summaries, smart editing, transcript polishing, and single-meeting Q&amp;A run offline while WristMark stays in the foreground on iPhone. Cross-meeting review is outside the Local AI scope.</td>
             </tr>
             <tr>
-              <td data-label="Workflow stage"><strong>6. Cloud AI custom endpoint</strong></td>
+              <td data-label="Workflow stage"><strong>6. Cross-meeting review</strong></td>
+              <td data-label="Offline support"><span class="guide-status-badge">Cloud configuration required</span></td>
+              <td data-label="Prerequisites and behavior">Requires at least two completed meetings with transcripts. Data-sharing consent and cloud configuration must be completed, and every meeting route must resolve to the same OpenAI-compatible cloud configuration. Local AI routes return cloudModelRequired and cannot provide cross-meeting review.</td>
+            </tr>
+            <tr>
+              <td data-label="Workflow stage"><strong>7. Cloud AI custom endpoint</strong></td>
               <td data-label="Offline support"><span class="guide-status-badge">Requires internet</span></td>
               <td data-label="Prerequisites and behavior">Requires an active internet connection. Sends only the text required for the current request to the OpenAI-compatible Base URL you configured; audio files are never uploaded.</td>
             </tr>
@@ -334,7 +339,8 @@
           <p>Download and verify a local model under Settings and AI Model while online so future AI tasks never leave your iPhone.</p>
           <ul>
             <li><strong>Available sizes:</strong> Choose Gemma 4 E2B-it at about 2.59 GB or Gemma 4 E4B-it at about 3.66 GB in .litertlm format, or manually import a compatible .litertlm file.</li>
-            <li><strong>Offline tasks:</strong> Once the model test passes, summary generation, smart editing, transcript polishing, and meeting Q&amp;A all run without network access.</li>
+            <li><strong>Offline tasks:</strong> Once the model test passes, summary generation, smart editing, transcript polishing, and single-meeting Q&amp;A run without network access.</li>
+            <li><strong>Not for cross-meeting review:</strong> Cross-meeting review requires at least two completed meetings with transcripts, data-sharing consent, and a unified cloud configuration. Local AI routes cannot provide it.</li>
             <li><strong>Foreground requirement:</strong> Keep WristMark open in the foreground on iPhone while running Local AI inference.</li>
           </ul>
         </article>
@@ -362,7 +368,7 @@
           <span class="card-tag">System and Capacity</span>
           <h3>iOS, watchOS, storage, and RAM</h3>
           <ul>
-            <li><strong>iPhone OS:</strong> Requires iOS 18.0 or later for the system translation framework and local model management. Built-in SpeechTranscriber activates on iOS 26.0 and later.</li>
+            <li><strong>iPhone OS:</strong> The main app supports iOS 18.0 and later. iOS 26.0 and later additionally enable the live recording entry point and the newer SpeechTranscriber. The iOS 18 path continues to support post-recording SFSpeechRecognizer transcription and core features.</li>
             <li><strong>Apple Watch OS:</strong> Requires watchOS 10.1 or later paired with a compatible iPhone.</li>
             <li><strong>Storage headroom:</strong> Local AI requires free storage for Gemma 4 E2B-it at about 2.59 GB or Gemma 4 E4B-it at about 3.66 GB, plus extra space for unpacking and verification.</li>
             <li><strong>Memory guidance:</strong> Local models require sufficient device RAM. On memory-constrained devices, prefer the lighter E2B model or configure a cloud AI endpoint.</li>

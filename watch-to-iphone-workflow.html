@@ -79,7 +79,7 @@
             "@type": "HowToStep",
             "position": 3,
             "name": "在 iPhone 本地完成语音转文字",
-            "text": "音频文件不会上传到时扣服务器。iOS 26.0 及以上使用内置 SpeechTranscriber，iOS 18.0 及以上可使用系统语音识别，多片段批量恢复时按顺序串行或限流转写。"
+            "text": "音频文件不会上传到时扣服务器。主 App 支持 iOS 18.0 及以上；iOS 26.0 及以上额外启用实时录制入口和新版 SpeechTranscriber，iOS 18 路径仍可使用现有 SFSpeechRecognizer 能力录后转写。多片段批量恢复时按顺序串行或限流转写。"
           },
           {
             "@type": "HowToStep",
@@ -91,7 +91,7 @@
             "@type": "HowToStep",
             "position": 5,
             "name": "选择本地 AI 或自定义云端端点整理纪要",
-            "text": "在设置中进入 AI 模型联网下载 Gemma 4 E2B-it 约 2.59 GB、Gemma 4 E4B-it 约 3.66 GB 的 .litertlm 模型或手动导入兼容文件并测试通过后，摘要、智能编辑、润色和会议问答均可离线运行；也可配置自定义 OpenAI 兼容端点，仅发送所需文本且不上传音频。"
+            "text": "在设置中进入 AI 模型联网下载 Gemma 4 E2B-it 约 2.59 GB、Gemma 4 E4B-it 约 3.66 GB 的 .litertlm 模型或手动导入兼容文件并测试通过后，摘要、智能编辑、润色和单场会议问答均可离线运行；跨会议复盘需另行同意数据共享并配置云端模型。也可配置自定义 OpenAI 兼容端点，仅发送所需文本且不上传音频。"
           }
         ]
       },
@@ -121,7 +121,7 @@
             "name": "语音转写、翻译和 AI 纪要哪些步骤可以完全离线？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "手表录音和 WatchConnectivity 传回手机本身无需互联网。iPhone 语音转文字在本地处理且不上传音频，部分语种资源可能需要事先联网由 iOS 下载，iOS 18 传统语音识别路径下是否完全离线取决于系统语音资源与设置。转录翻译需 iOS 18.0 及以上并预先联网下载源语言与目标语言离线包。本地 AI 需先在设置 AI 模型联网下载或导入兼容 .litertlm 模型并测试通过，之后摘要、智能编辑、润色和会议问答均可完全离线运行。"
+              "text": "手表录音和 WatchConnectivity 传回手机本身无需互联网。iPhone 语音转文字在本地处理且不上传音频，部分语种资源可能需要事先联网由 iOS 下载，iOS 18 传统语音识别路径下是否完全离线取决于系统语音资源与设置。转录翻译需 iOS 18.0 及以上并预先联网下载源语言与目标语言离线包。本地 AI 需先在设置 AI 模型联网下载或导入兼容 .litertlm 模型并测试通过，之后摘要、智能编辑、润色和单场会议问答均可完全离线运行。跨会议复盘不属于本地离线功能，需至少两场已完成且已转写的会议，并完成数据共享同意与统一云端配置。"
             }
           },
           {
@@ -129,7 +129,7 @@
             "name": "使用全流程和本地 AI 对设备、系统与空间有什么要求？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "iPhone 需要 iOS 18.0 或更高版本，iOS 26.0 及以上启用内置 SpeechTranscriber；Apple Watch 需要 watchOS 10.1 或更高版本并配对兼容 iPhone。使用本地 AI 需预留充足存储空间，Gemma 4 E2B-it 约 2.59 GB、Gemma 4 E4B-it 约 3.66 GB，并需预留解压校验冗余空间以及足够的运行内存；内存较紧张的设备建议优先选用 E2B 或配置云端 AI 端点。"
+              "text": "主 App 支持 iOS 18.0 及以上；iOS 26.0 及以上额外启用实时录制入口和新版 SpeechTranscriber，iOS 18 路径仍可使用现有 SFSpeechRecognizer 能力录后转写。Apple Watch 需要 watchOS 10.1 或更高版本并配对兼容 iPhone。使用本地 AI 需预留充足存储空间，Gemma 4 E2B-it 约 2.59 GB、Gemma 4 E4B-it 约 3.66 GB，并需预留解压校验冗余空间以及足够的运行内存；内存较紧张的设备建议优先选用 E2B 或配置云端 AI 端点。"
             }
           },
           {
@@ -204,12 +204,12 @@
         <article class="guide-card">
           <span class="card-tag" style="color: var(--color-tag-private);">3 · 离线边界</span>
           <h3>录音与传输天生离线，AI 与翻译可预下载</h3>
-          <p>语音转文字在 iPhone 本地运行，音频不上传服务器；下载系统翻译语言包与本地 Gemma 4 模型并测试通过后，翻译、纪要、润色与问答都能离线完成。</p>
+          <p>语音转文字在 iPhone 本地运行，音频不上传服务器；下载系统翻译语言包与本地 Gemma 4 模型并测试通过后，翻译、纪要、润色与单场会议问答都能离线完成。跨会议复盘需云端配置与数据共享同意。</p>
         </article>
         <article class="guide-card">
           <span class="card-tag" style="color: var(--color-tag-import);">4 · 设备门槛</span>
-          <h3>iOS 18.0 与 watchOS 10.1 起步</h3>
-          <p>iPhone 需 iOS 18.0 或更高版本，iOS 26.0 及以上启用内置 SpeechTranscriber；Apple Watch 需 watchOS 10.1 或更高版本；本地模型约需 2.59 GB 至 3.66 GB 起可用空间。</p>
+          <h3>主 App 支持 iOS 18.0+，watchOS 10.1 起步</h3>
+          <p>主 App 支持 iOS 18.0 及以上；iOS 26.0 及以上额外启用实时录制入口和新版 SpeechTranscriber，iOS 18 路径仍可录后转写。Apple Watch 需 watchOS 10.1 或更高版本；本地模型约需 2.59 GB 至 3.66 GB 起可用空间。</p>
         </article>
       </div>
     </section>
@@ -299,7 +299,7 @@
             <tr>
               <td data-label="流程环节"><strong>3. iPhone 语音转文字</strong></td>
               <td data-label="离线可用性"><span class="guide-status-badge">本地运行</span></td>
-              <td data-label="前置条件与运行方式">全部在 iPhone 本地处理，音频不上传时扣服务器。iOS 26.0 及以上使用内置 SpeechTranscriber；iOS 18.0 及以上也可使用系统语音识别。部分语种资源可能需要事先联网由 iOS 下载；iOS 18 传统路径下是否完全离线取决于系统语音资源与设置。多片段批量恢复时手机端会按顺序串行或限流转写。</td>
+              <td data-label="前置条件与运行方式">全部在 iPhone 本地处理，音频不上传时扣服务器。主 App 支持 iOS 18.0 及以上；iOS 26.0 及以上额外启用实时录制入口和新版 SpeechTranscriber。iOS 18 路径仍可使用现有 SFSpeechRecognizer 能力录后转写，部分语种资源可能需要事先联网由 iOS 下载；是否完全离线取决于系统语音资源与设置。多片段批量恢复时按顺序串行或限流转写。</td>
             </tr>
             <tr>
               <td data-label="流程环节"><strong>4. 转录文本翻译</strong></td>
@@ -309,10 +309,15 @@
             <tr>
               <td data-label="流程环节"><strong>5. 本地 AI 纪要与问答</strong></td>
               <td data-label="离线可用性"><span class="guide-status-badge">预下载测试后离线</span></td>
-              <td data-label="前置条件与运行方式">先在 设置 → AI 模型 联网下载本地模型或手动导入兼容 .litertlm 文件，并测试通过；之后摘要生成、智能编辑、转录润色和会议问答均可完全离线运行。运行本地 AI 时需保持 iPhone 端时扣在前台。</td>
+              <td data-label="前置条件与运行方式">先在 设置 → AI 模型 联网下载本地模型或手动导入兼容 .litertlm 文件，并测试通过；之后摘要生成、智能编辑、转录润色和单场会议问答均可完全离线运行。运行本地 AI 时需保持 iPhone 端时扣在前台；跨会议复盘不在本地 AI 范围内。</td>
             </tr>
             <tr>
-              <td data-label="流程环节"><strong>6. 云端自定义 AI 端点</strong></td>
+              <td data-label="流程环节"><strong>6. 跨会议复盘</strong></td>
+              <td data-label="离线可用性"><span class="guide-status-badge">需云端配置</span></td>
+              <td data-label="前置条件与运行方式">需至少两场已完成且已转写的会议。用户须同意数据共享并完成云端配置，所有会议路由必须解析为同一种 OpenAI-compatible 云端配置。本地 Local AI 路由会触发 cloudModelRequired，不能直接用于跨会议复盘。</td>
+            </tr>
+            <tr>
+              <td data-label="流程环节"><strong>7. 云端自定义 AI 端点</strong></td>
               <td data-label="离线可用性"><span class="guide-status-badge">必须联网</span></td>
               <td data-label="前置条件与运行方式">必须连接互联网；仅将当前请求所需文本发往用户自行配置的 OpenAI 兼容 Base URL，从不上传音频文件。</td>
             </tr>
@@ -334,7 +339,8 @@
           <p>在「设置 → AI 模型」联网下载并测试通过后，纪要整理完全不离开你的 iPhone。</p>
           <ul>
             <li><strong>模型选择：</strong>可选 Gemma 4 E2B-it 约 2.59 GB 或 Gemma 4 E4B-it 约 3.66 GB 的 .litertlm 模型；也支持手动导入兼容的 .litertlm 文件。</li>
-            <li><strong>覆盖功能：</strong>测试通过后，摘要生成、智能编辑、转录润色和会议问答均可在断网环境运行。</li>
+            <li><strong>覆盖功能：</strong>测试通过后，摘要生成、智能编辑、转录润色和单场会议问答均可在断网环境运行。</li>
+            <li><strong>跨会议复盘不适用：</strong>跨会议复盘需至少两场已完成且已转写的会议，并需同意数据共享、完成统一云端配置；本地 AI 路由不能直接使用。</li>
             <li><strong>运行注意：</strong>运行本地 AI 时需保持 iPhone 上的时扣位于前台，以便本地推理稳定完成。</li>
           </ul>
         </article>
@@ -362,7 +368,7 @@
           <span class="card-tag">系统与硬件要求</span>
           <h3>iPhone、Apple Watch 与本地 AI 资源</h3>
           <ul>
-            <li><strong>iPhone 系统：</strong>需 iOS 18.0 或更高版本，用于系统翻译框架和本地模型管理；升级至 iOS 26.0 及以上可启用内置 SpeechTranscriber。</li>
+            <li><strong>iPhone 系统：</strong>主 App 支持 iOS 18.0 及以上；iOS 26.0 及以上额外启用实时录制入口和新版 SpeechTranscriber。iOS 18 路径仍可使用现有 SFSpeechRecognizer 能力录后转写与更多基础功能。</li>
             <li><strong>Apple Watch 系统：</strong>需 watchOS 10.1 或更高版本，并与兼容的 iPhone 配对。</li>
             <li><strong>存储空间：</strong>使用本地 AI 需预留足够可用存储空间，E2B 约 2.59 GB、E4B 约 3.66 GB，同时还需为解压与校验保留冗余空间。</li>
             <li><strong>运行内存：</strong>本地大模型依赖充足的设备运行内存；内存较紧张的设备建议优先选择更轻量的 E2B，或改用自定义云端 AI 端点。</li>
