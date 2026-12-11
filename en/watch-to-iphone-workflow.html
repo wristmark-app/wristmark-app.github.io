@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="color-scheme" content="light dark">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Watch-to-iPhone Recording, Sync, and Offline Guide - WristMark</title>
+  <meta name="description" content="Learn how WristMark records standalone on Apple Watch, transfers audio to iPhone over local Bluetooth or peer-to-peer Wi-Fi, handles offline transcription and translation, and meets iOS and watchOS requirements.">
+  <link rel="canonical" href="https://wristmark-app.github.io/en/watch-to-iphone-workflow.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://wristmark-app.github.io/watch-to-iphone-workflow.html">
+  <link rel="alternate" hreflang="en" href="https://wristmark-app.github.io/en/watch-to-iphone-workflow.html">
+  <link rel="alternate" hreflang="x-default" href="https://wristmark-app.github.io/watch-to-iphone-workflow.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="WristMark">
+  <meta property="og:url" content="https://wristmark-app.github.io/en/watch-to-iphone-workflow.html">
+  <meta property="og:title" content="Watch-to-iPhone Recording, Sync, and Offline Guide - WristMark">
+  <meta property="og:description" content="Learn how WristMark records standalone on Apple Watch, transfers audio to iPhone over local Bluetooth or peer-to-peer Wi-Fi, handles offline transcription and translation, and meets iOS and watchOS requirements.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://wristmark-app.github.io/apple-touch-icon.png">
+  <meta property="og:image:alt" content="WristMark app icon">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Watch-to-iPhone Recording, Sync, and Offline Guide - WristMark">
+  <meta name="twitter:description" content="Learn how WristMark records standalone on Apple Watch, transfers audio to iPhone over local Bluetooth or peer-to-peer Wi-Fi, handles offline transcription and translation, and meets iOS and watchOS requirements.">
+  <meta name="twitter:image" content="https://wristmark-app.github.io/apple-touch-icon.png">
+  <meta name="twitter:image:alt" content="WristMark app icon">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://wristmark-app.github.io/en/watch-to-iphone-workflow.html#article",
+        "headline": "How WristMark Records on Apple Watch, Syncs to iPhone, and Runs Offline",
+        "description": "Learn how WristMark records standalone on Apple Watch, transfers audio to iPhone over local Bluetooth or peer-to-peer Wi-Fi, handles offline transcription and translation, and meets iOS and watchOS requirements.",
+        "inLanguage": "en",
+        "url": "https://wristmark-app.github.io/en/watch-to-iphone-workflow.html",
+        "mainEntityOfPage": "https://wristmark-app.github.io/en/watch-to-iphone-workflow.html",
+        "image": "https://wristmark-app.github.io/apple-touch-icon.png",
+        "author": {
+          "@type": "Organization",
+          "name": "WristMark",
+          "url": "https://wristmark-app.github.io/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "WristMark",
+          "url": "https://wristmark-app.github.io/"
+        },
+        "about": {
+          "@type": "SoftwareApplication",
+          "@id": "https://wristmark-app.github.io/#software",
+          "name": "WristMark"
+        }
+      },
+      {
+        "@type": "HowTo",
+        "@id": "https://wristmark-app.github.io/en/watch-to-iphone-workflow.html#howto",
+        "name": "How WristMark Records on Apple Watch and Processes Offline on iPhone",
+        "description": "Step-by-step workflow from standalone Apple Watch recording to local WatchConnectivity transfer, on-device speech recognition, offline translation, and Local AI summaries.",
+        "inLanguage": "en",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Start standalone recording on Apple Watch",
+            "text": "The standalone WristMark watchOS app starts and saves 16 kHz mono AAC .m4a recordings at 32 kbps directly on Apple Watch with no iPhone nearby and no internet connection. Keeping WristMark in the foreground on your watch is recommended to lower watchOS interruption risk."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Transfer recordings to iPhone over local wireless",
+            "text": "When a recording rotates segments or stops, Apple Watch queues audio files via WatchConnectivity background transferFile over local Bluetooth or peer-to-peer Wi-Fi. Keeping both devices close and in the foreground enables active instant-messaging sync, and pull-to-refresh on iPhone Home requests missing audio recovery."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Transcribe speech on iPhone without uploading audio",
+            "text": "Speech-to-text runs locally on iPhone using built-in SpeechTranscriber on iOS 26.0 and later or system speech recognition on iOS 18.0 and later. Audio files are never sent to WristMark servers, and multi-segment recovery runs sequentially or with concurrency throttling."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 4,
+            "name": "Translate transcripts offline with system language packs",
+            "text": "On iOS 18.0 and later, download offline language packs for both the source and target languages while online; once ready, iPhone translates saved transcript text offline using the system translation framework."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 5,
+            "name": "Generate summaries with Local AI or your own endpoint",
+            "text": "In Settings under AI Model, download and pass verification for Gemma 4 E2B-it at about 2.59 GB or Gemma 4 E4B-it at about 3.66 GB, or import a compatible .litertlm file to run summaries, smart editing, transcript polishing, and meeting Q&A offline while WristMark stays in the foreground. You can also configure a custom OpenAI-compatible endpoint online, which receives only request text and never audio."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://wristmark-app.github.io/en/watch-to-iphone-workflow.html#faq",
+        "inLanguage": "en",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can Apple Watch record meetings without an iPhone nearby or internet access?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. WristMark runs a standalone watchOS app that starts and saves 16 kHz mono AAC .m4a recordings at 32 kbps directly on Apple Watch with no iPhone nearby and no internet required. Background recording is supported on watchOS, though keeping WristMark in the foreground on your watch helps reduce interruption risk from watchOS background limits."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When do recordings transfer from Apple Watch to iPhone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When a segment rotates or recording ends, Apple Watch queues audio files via WatchConnectivity background transferFile over local Bluetooth or peer-to-peer Wi-Fi with no internet or cellular data needed. Transfers can continue in the background under system scheduling. Bringing both devices close with WristMark open in the foreground enables active reachable messaging to nudge sync, and pulling down to refresh on iPhone Home requests missing audio recovery while Live Activity shows received segment progress on the Lock Screen and Dynamic Island."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which steps work completely offline and what must be prepared ahead of time?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Watch recording and WatchConnectivity transfer run without internet. iPhone transcription runs locally without uploading audio, though some speech recognition language assets may require a prior iOS download and full offline support on the iOS 18 legacy speech path depends on system speech resources and settings. Transcript translation requires iOS 18.0 or later plus downloading source and target offline language packs online first. Local AI requires downloading or importing a compatible .litertlm model in Settings under AI Model and passing the verification test first, after which summaries, smart editing, polishing, and Q&A run completely offline."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What iOS, watchOS, storage, and memory requirements apply?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "iPhone requires iOS 18.0 or later, with SpeechTranscriber enabled on iOS 26.0 and later. Apple Watch requires watchOS 10.1 or later paired with a compatible iPhone. Local AI requires enough free storage for Gemma 4 E2B-it at about 2.59 GB or Gemma 4 E4B-it at about 3.66 GB plus extra room for extraction and verification, as well as sufficient RAM. Memory-constrained devices should prefer the lighter E2B model or configure a cloud AI endpoint."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use WristMark on iPhone without an Apple Watch?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Without an Apple Watch, you can use the iOS Share Sheet to import .m4a, .mp3, .wav, .aiff, or .caf audio files from other recording tools into WristMark on iPhone for local transcription and organization."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <nav class="navbar" id="site-nav">
+    <div class="navbar-brand" style="font-weight: 700; letter-spacing: -0.02em; font-size: 1.2rem;">
+      <a href="../index.html" class="navbar-brand-link">
+        <img src="../icons/variants/AppIcon_Default.svg" alt="WristMark app icon" style="width: 28px; height: 28px; border-radius: 6px;">
+        <span class="text-gradient">WristMark</span>
+      </a>
+    </div>
+    <div class="nav-links" style="display: flex; gap: 1rem; align-items: center;">
+      <a href="../index.html">Home</a>
+      <a href="../support.html">Support</a>
+      <a href="../legal/privacy.html">Privacy</a>
+      <a href="../watch-to-iphone-workflow.html" class="nav-lang-link" lang="zh-Hans" hreflang="zh-Hans">Chinese</a>
+    </div>
+  </nav>
+
+  <main class="guide-main">
+    <header class="guide-hero">
+      <div class="section-kicker">Watch to iPhone Guide</div>
+      <h1 class="text-gradient">How WristMark Records on Apple Watch, Syncs to iPhone, and Runs Offline</h1>
+      <p class="guide-lead">
+        A straightforward guide to what happens after you press record on your wrist: standalone watch recording without a phone, local Bluetooth or peer-to-peer Wi-Fi sync timing, offline prerequisites for speech, translation, and Local AI, plus device requirements.
+      </p>
+      <div class="guide-hero-actions">
+        <a href="https://apps.apple.com/us/app/wristmark/id6762519498" class="btn-primary">Download on the App Store</a>
+        <a href="#offline-matrix" class="btn-secondary">Jump to Offline Matrix</a>
+      </div>
+      <nav class="guide-toc" aria-label="Guide sections">
+        <a href="#watch-recording">Watch Recording</a>
+        <a href="#watch-to-iphone-sync">Sync Timing</a>
+        <a href="#offline-matrix">Offline Matrix</a>
+        <a href="#ai-modes">Local and Cloud AI</a>
+        <a href="#requirements">Requirements</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </header>
+
+    <section class="guide-section" aria-labelledby="overview-title">
+      <div class="guide-section-header">
+        <div class="section-kicker">At a Glance</div>
+        <h2 id="overview-title">Direct answers to the four core workflow questions</h2>
+        <p>Every detail here reflects how WristMark is built on watchOS and iOS, without speculative claims or hidden cloud uploads.</p>
+      </div>
+      <div class="guide-summary-grid">
+        <article class="guide-card">
+          <span class="card-tag">1 · Watch Recording</span>
+          <h3>Standalone capture without iPhone or internet</h3>
+          <p>The standalone watchOS app starts and saves 16 kHz mono AAC .m4a recordings at 32 kbps directly on Apple Watch. Your iPhone does not need to be nearby, and no network connection is required.</p>
+        </article>
+        <article class="guide-card">
+          <span class="card-tag" style="color: var(--color-tag-highlight);">2 · Transfer Timing</span>
+          <h3>Automatic local queue on segment rotation or stop</h3>
+          <p>Apple Watch queues audio through WatchConnectivity background transferFile over local Bluetooth or peer-to-peer Wi-Fi. No internet or cellular data is used, and transfers continue under system scheduling even in the background.</p>
+        </article>
+        <article class="guide-card">
+          <span class="card-tag" style="color: var(--color-tag-private);">3 · Offline Scope</span>
+          <h3>On-device speech, pre-downloaded packs, and Local AI</h3>
+          <p>Audio files never leave your devices for WristMark servers. With iOS language resources, offline translation packs, and a tested Local AI model ready, transcription, translation, summaries, polishing, and Q&amp;A all run offline.</p>
+        </article>
+        <article class="guide-card">
+          <span class="card-tag" style="color: var(--color-tag-import);">4 · System Baseline</span>
+          <h3>iOS 18.0 and watchOS 10.1 or later</h3>
+          <p>iPhone needs iOS 18.0 or later, with built-in SpeechTranscriber enabled on iOS 26.0 and later. Apple Watch needs watchOS 10.1 or later. Local AI models start around 2.59 GB to 3.66 GB plus verification space.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="watch-recording" class="guide-section" aria-labelledby="watch-recording-title">
+      <div class="guide-section-header">
+        <div class="section-kicker">Step 1 · Apple Watch Capture</div>
+        <h2 id="watch-recording-title">Can Apple Watch record without an iPhone nearby?</h2>
+        <p>Yes. WristMark includes a standalone watchOS app rather than a phone remote control, so recordings start and stay safely on your watch first.</p>
+      </div>
+      <div class="guide-feature-panel">
+        <div class="guide-feature-copy">
+          <h3>Leave your phone behind during the meeting</h3>
+          <p>Whether you are in a conference room, walking between rooms, or leaving your phone at your desk, you can start recording directly from your wrist.</p>
+          <ul>
+            <li><strong>Recording format:</strong> Captures 16 kHz mono AAC audio in .m4a files at 32 kbps, keeping speech clear while staying lightweight for watch storage and wireless transfer.</li>
+            <li><strong>No phone or network needed:</strong> Starting, marking timestamps, and saving audio run directly on Apple Watch with zero dependency on a nearby iPhone or internet access.</li>
+            <li><strong>Foreground tip:</strong> Background recording on watchOS is supported, but due to watchOS background task limits and system audio interruption policies, keeping WristMark open in the foreground on Apple Watch is recommended to reduce interruption risk.</li>
+          </ul>
+        </div>
+        <div class="guide-feature-media">
+          <div class="device-watch">
+            <div class="screen">
+              <img src="../screenshoots/en/aw_recording.png" alt="WristMark recording screen on Apple Watch">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="watch-to-iphone-sync" class="guide-section" aria-labelledby="sync-title">
+      <div class="guide-section-header">
+        <div class="section-kicker">Step 2 · Transfer to iPhone</div>
+        <h2 id="sync-title">When recordings sync back to iPhone</h2>
+        <p>Audio moves from Apple Watch to iPhone through Apple WatchConnectivity over local wireless links rather than the internet.</p>
+      </div>
+      <ol class="guide-step-list">
+        <li class="guide-step-item">
+          <span class="guide-step-num">1</span>
+          <h3>Queued at rotation or stop</h3>
+          <p>Whenever a recording rotates segments or finishes, Apple Watch places the audio file into the WatchConnectivity background transferFile queue automatically.</p>
+        </li>
+        <li class="guide-step-item">
+          <span class="guide-step-num">2</span>
+          <h3>Local Bluetooth or peer-to-peer Wi-Fi</h3>
+          <p>Files travel directly between your watch and iPhone over local Bluetooth or peer-to-peer Wi-Fi, with no internet or cellular data required, even when either app moves to the background.</p>
+        </li>
+        <li class="guide-step-item">
+          <span class="guide-step-num">3</span>
+          <h3>Reachable foreground nudge</h3>
+          <p>When both devices are close and WristMark is open in the foreground on Apple Watch and iPhone, the reachable instant-messaging path actively nudges sync and pulls missing segments.</p>
+        </li>
+        <li class="guide-step-item">
+          <span class="guide-step-num">4</span>
+          <h3>Pull-to-refresh and Live Activity</h3>
+          <p>Pulling down to refresh on iPhone Home re-reads sync context and requests missing segments from your watch. During transfer, Lock Screen and Dynamic Island Live Activity track received segment progress.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="offline-matrix" class="guide-section" aria-labelledby="offline-title">
+      <div class="guide-section-header">
+        <div class="section-kicker">Step 3 · Offline Checklist</div>
+        <h2 id="offline-title">What works offline and what needs setup first</h2>
+        <p>Before heading into an offline environment or flight, check this stage-by-stage breakdown to verify any one-time downloads are already complete.</p>
+      </div>
+      <div class="guide-matrix-wrap">
+        <table class="guide-matrix">
+          <thead>
+            <tr>
+              <th>Workflow stage</th>
+              <th>Offline support</th>
+              <th>Prerequisites and behavior</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Workflow stage"><strong>1. Apple Watch recording</strong></td>
+              <td data-label="Offline support"><span class="guide-status-badge">Always offline</span></td>
+              <td data-label="Prerequisites and behavior">No nearby iPhone or internet needed. Supports background recording on watchOS, with foreground use recommended to minimize system audio interruptions.</td>
+            </tr>
+            <tr>
+              <td data-label="Workflow stage"><strong>2. Watch-to-iPhone transfer</strong></td>
+              <td data-label="Offline support"><span class="guide-status-badge">Local wireless only</span></td>
+              <td data-label="Prerequisites and behavior">Uses WatchConnectivity transferFile over local Bluetooth or peer-to-peer Wi-Fi with no internet. System scheduling continues in the background; keeping both apps open nearby accelerates active recovery.</td>
+            </tr>
+            <tr>
+              <td data-label="Workflow stage"><strong>3. iPhone speech-to-text</strong></td>
+              <td data-label="Offline support"><span class="guide-status-badge">On-device processing</span></td>
+              <td data-label="Prerequisites and behavior">Runs locally on iPhone without uploading audio to WristMark servers. Uses built-in SpeechTranscriber on iOS 26.0 and later, or system speech recognition on iOS 18.0 and later. Some speech languages may need an initial iOS asset download online; on the iOS 18 legacy path, full offline support depends on system speech resources and settings. Batch recovery segments run sequentially or with concurrency throttling.</td>
+            </tr>
+            <tr>
+              <td data-label="Workflow stage"><strong>4. Transcript translation</strong></td>
+              <td data-label="Offline support"><span class="guide-status-badge">Offline after pack download</span></td>
+              <td data-label="Prerequisites and behavior">Powered by iPhone's local system translation framework on iOS 18.0 and later. Download offline packs for both source and target languages while online first; once installed, translation runs offline.</td>
+            </tr>
+            <tr>
+              <td data-label="Workflow stage"><strong>5. Local AI summaries and Q&amp;A</strong></td>
+              <td data-label="Offline support"><span class="guide-status-badge">Offline after setup test</span></td>
+              <td data-label="Prerequisites and behavior">Open Settings and AI Model while online to download a model or manually import a compatible .litertlm file, then pass the verification test. Once ready, summaries, smart editing, transcript polishing, and meeting Q&amp;A run offline while WristMark stays in the foreground on iPhone.</td>
+            </tr>
+            <tr>
+              <td data-label="Workflow stage"><strong>6. Cloud AI custom endpoint</strong></td>
+              <td data-label="Offline support"><span class="guide-status-badge">Requires internet</span></td>
+              <td data-label="Prerequisites and behavior">Requires an active internet connection. Sends only the text required for the current request to the OpenAI-compatible Base URL you configured; audio files are never uploaded.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="ai-modes" class="guide-section" aria-labelledby="ai-modes-title">
+      <div class="guide-section-header">
+        <div class="section-kicker">Step 4 · AI Processing Options</div>
+        <h2 id="ai-modes-title">Choosing between Local AI and a custom cloud endpoint</h2>
+        <p>WristMark lets you keep AI summaries completely on your iPhone or point text-only requests to your own OpenAI-compatible endpoint.</p>
+      </div>
+      <div class="guide-split-grid">
+        <article class="guide-card">
+          <span class="card-tag" style="color: var(--color-tag-private);">Local AI · Fully Offline</span>
+          <h3>Gemma 4 E2B-it and E4B-it on iPhone</h3>
+          <p>Download and verify a local model under Settings and AI Model while online so future AI tasks never leave your iPhone.</p>
+          <ul>
+            <li><strong>Available sizes:</strong> Choose Gemma 4 E2B-it at about 2.59 GB or Gemma 4 E4B-it at about 3.66 GB in .litertlm format, or manually import a compatible .litertlm file.</li>
+            <li><strong>Offline tasks:</strong> Once the model test passes, summary generation, smart editing, transcript polishing, and meeting Q&amp;A all run without network access.</li>
+            <li><strong>Foreground requirement:</strong> Keep WristMark open in the foreground on iPhone while running Local AI inference.</li>
+          </ul>
+        </article>
+        <article class="guide-card">
+          <span class="card-tag" style="color: var(--color-tag-calendar);">Cloud AI · User-Controlled</span>
+          <h3>Custom OpenAI-compatible Base URL</h3>
+          <p>Ideal if your iPhone is short on storage or memory, or if you prefer routing requests to your own model provider.</p>
+          <ul>
+            <li><strong>Text-only requests:</strong> Sends only the transcript or text context needed for the active request to the Base URL you configure.</li>
+            <li><strong>Audio stays local:</strong> Meeting audio files remain on your device and are never uploaded.</li>
+            <li><strong>Connection required:</strong> Cloud AI and custom endpoints require internet access on iPhone.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="requirements" class="guide-section" aria-labelledby="requirements-title">
+      <div class="guide-section-header">
+        <div class="section-kicker">Hardware and Alternatives</div>
+        <h2 id="requirements-title">Device requirements and using WristMark without a watch</h2>
+        <p>Verify OS versions, available storage, and RAM before enabling Local AI, or import recordings from other tools directly on iPhone.</p>
+      </div>
+      <div class="guide-split-grid">
+        <article class="guide-card">
+          <span class="card-tag">System and Capacity</span>
+          <h3>iOS, watchOS, storage, and RAM</h3>
+          <ul>
+            <li><strong>iPhone OS:</strong> Requires iOS 18.0 or later for the system translation framework and local model management. Built-in SpeechTranscriber activates on iOS 26.0 and later.</li>
+            <li><strong>Apple Watch OS:</strong> Requires watchOS 10.1 or later paired with a compatible iPhone.</li>
+            <li><strong>Storage headroom:</strong> Local AI requires free storage for Gemma 4 E2B-it at about 2.59 GB or Gemma 4 E4B-it at about 3.66 GB, plus extra space for unpacking and verification.</li>
+            <li><strong>Memory guidance:</strong> Local models require sufficient device RAM. On memory-constrained devices, prefer the lighter E2B model or configure a cloud AI endpoint.</li>
+          </ul>
+        </article>
+        <article class="guide-card">
+          <span class="card-tag" style="color: var(--color-tag-import);">No Apple Watch Needed</span>
+          <h3>Import audio files directly to iPhone</h3>
+          <p>Even if you do not wear an Apple Watch, you can still use WristMark on iPhone for on-device transcription, offline translation, and AI notes.</p>
+          <ul>
+            <li><strong>Share Sheet import:</strong> Send audio files from other voice recorders or Files into WristMark using the iOS Share Sheet.</li>
+            <li><strong>Supported formats:</strong> Supports .m4a, .mp3, .wav, .aiff, and .caf audio files.</li>
+            <li><strong>Same local pipeline:</strong> Imported recordings stay on device for transcription and follow your chosen Local AI or custom endpoint settings.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="faq" class="guide-section" aria-labelledby="faq-title">
+      <div class="guide-section-header">
+        <div class="section-kicker">Troubleshooting and FAQ</div>
+        <h2 id="faq-title">Common questions about Watch sync and offline prep</h2>
+      </div>
+      <div class="guide-faq-list">
+        <article class="guide-faq-item">
+          <h3>My recording has not shown up on iPhone yet. How do I nudge sync?</h3>
+          <p>Bring your Apple Watch and iPhone close together and keep WristMark open in the foreground on both devices so the reachable WatchConnectivity messaging path can push sync. Pulling down to refresh on the iPhone Home screen also sends a recovery request for any missing segments, while Lock Screen and Dynamic Island Live Activity display received segment progress.</p>
+        </article>
+        <article class="guide-faq-item">
+          <h3>What should I check before boarding a flight or entering an offline room?</h3>
+          <p>Verify three things while online: make sure your speech recognition language resources are available on iPhone, download both source and target offline language packs if you plan to translate transcripts, and download or import your chosen Gemma 4 .litertlm model in Settings under AI Model and confirm its verification test passes.</p>
+        </article>
+        <article class="guide-faq-item">
+          <h3>Why do multiple recovered segments transcribe one after another?</h3>
+          <p>When several watch segments recover in a batch, WristMark schedules speech recognition sequentially or with concurrency throttling on iPhone so system speech resources are not overloaded and each segment finishes cleanly.</p>
+        </article>
+        <article class="guide-faq-item">
+          <h3>Where can I find help with model downloads or privacy details?</h3>
+          <p>Visit the <a href="../support.html" class="guide-inline-link">WristMark Support page</a> for model download troubleshooting or read the <a href="../legal/privacy.html" class="guide-inline-link">Privacy Policy</a> for details on local audio handling and optional endpoints.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <nav id="hddevteam-cross-promo" data-current="wristmark" data-picks="scriptpace,inspirationdraft,displaypreset" data-lang="en" data-limit="3" aria-label="More tools from HDDevTeam">
+    <p>More tools from <a href="https://hddevteam.github.io/en/">HDDevTeam</a>:</p>
+    <p><a href="https://scriptpace.github.io/">ScriptPace</a> · <a href="https://inspiration-draft.github.io/">InspirationDraft</a> · <a href="https://displayset.github.io/">DisplayPreset</a></p>
+  </nav>
+  <script defer src="https://hddevteam.github.io/assets/js/cross-promo.js"></script>
+
+  <footer style="margin-top: 4rem; padding: 3rem 0; border-top: 1px solid var(--color-border); text-align: center;">
+    <div class="footer-links">
+      <a href="../index.html">Home</a>
+      <a href="../legal/privacy.html">Privacy Policy</a>
+      <a href="../legal/terms.html">Terms of Use</a>
+      <a href="https://apps.apple.com/us/app/wristmark/id6762519498">App Store</a>
+      <a href="../support.html">Support</a>
+      <a href="../watch-to-iphone-workflow.html" lang="zh-Hans" hreflang="zh-Hans">Chinese</a>
+      <a href="https://hddevteam.github.io/">All products and open-source projects</a>
+    </div>
+    <div style="font-size: 0.8rem; opacity: 0.4;">
+      &copy; 2026 WristMark. All rights reserved.<br>iPhone and Apple Watch are trademarks of Apple Inc., registered in the U.S. and other countries.
+    </div>
+  </footer>
+
+</body>
+</html>
