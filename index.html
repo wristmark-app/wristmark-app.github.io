@@ -5,20 +5,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>时扣 WristMark — Apple Watch 会议录音与离线转写</title>
-  <meta name="description" content="时扣 WristMark 是 Apple Watch 与 iPhone 配套的会议录音 App：在手表上录音并标记重点，在 iPhone 本地离线转写、整理纪要与后续行动。">
+  <meta name="description" content="时扣 WristMark 是 Apple Watch 与 iPhone 配套的会议录音 App：在手表上录音并标记重点，在 iPhone 本地离线转写、打开对应原文引用核对负责人和截止时间，再分享带引文纪要或保存后续事项。">
   <!-- CSS -->
   <link rel="canonical" href="https://wristmark-app.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WristMark">
   <meta property="og:url" content="https://wristmark-app.github.io/">
   <meta property="og:title" content="时扣 WristMark — Apple Watch 会议录音与离线转写">
-  <meta property="og:description" content="时扣 WristMark 是 Apple Watch 与 iPhone 配套的会议录音 App：在手表上录音并标记重点，在 iPhone 本地离线转写、整理纪要与后续行动。">
+  <meta property="og:description" content="时扣 WristMark 是 Apple Watch 与 iPhone 配套的会议录音 App：在手表上录音并标记重点，在 iPhone 本地离线转写、打开对应原文引用核对负责人和截止时间，再分享带引文纪要或保存后续事项。">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:image" content="https://wristmark-app.github.io/apple-touch-icon.png">
   <meta property="og:image:alt" content="WristMark app icon">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="时扣 WristMark — Apple Watch 会议录音与离线转写">
-  <meta name="twitter:description" content="时扣 WristMark 是 Apple Watch 与 iPhone 配套的会议录音 App：在手表上录音并标记重点，在 iPhone 本地离线转写、整理纪要与后续行动。">
+  <meta name="twitter:description" content="时扣 WristMark 是 Apple Watch 与 iPhone 配套的会议录音 App：在手表上录音并标记重点，在 iPhone 本地离线转写、打开对应原文引用核对负责人和截止时间，再分享带引文纪要或保存后续事项。">
   <meta name="twitter:image" content="https://wristmark-app.github.io/apple-touch-icon.png">
   <meta name="twitter:image:alt" content="WristMark app icon">
   <link rel="stylesheet" href="css/style.css">
@@ -43,7 +43,7 @@
         "name": "时扣 WristMark",
         "alternateName": "WristMark",
         "url": "https://wristmark-app.github.io/",
-        "description": "时扣 WristMark 是 Apple Watch 与 iPhone 配套的会议录音 App：在手表上录音并标记重点，在 iPhone 本地离线转写、整理纪要与后续行动。",
+        "description": "时扣 WristMark 是 Apple Watch 与 iPhone 配套的会议录音 App：在手表上录音并标记重点，在 iPhone 本地离线转写、打开对应原文引用核对负责人和截止时间，再分享带引文纪要或保存后续事项。",
         "applicationCategory": "ProductivityApplication",
         "operatingSystem": "iOS, watchOS",
         "downloadUrl": "https://apps.apple.com/cn/app/%E6%97%B6%E6%89%A3/id6762519498"
@@ -201,7 +201,30 @@
       <li data-i18n="workflow.step1">开始录音：在 Apple Watch 上开启独立录音，让 iPhone 留在口袋里。</li>
       <li data-i18n="workflow.step2">标记重点：听到决定、报价或任务分配时，在手表上使用双指互点标记时间点。</li>
       <li data-i18n="workflow.step3">回到 iPhone：查看录音并使用设备端语音识别转写。转写在设备本地完成；音频不会上传到时扣服务器。</li>
-      <li data-i18n="workflow.step4">整理下一步：可用本机 Local AI 或你配置的 AI 端点生成纪要，再检查负责人、截止时间和日历安排，只保存确认过的提醒或日历草稿。</li>
+      <li data-i18n="workflow.step4">整理下一步：用本机 Local AI 或你配置的 AI 端点生成纪要和行动项，并整理为可编辑的后续提醒或日历草稿。</li>
+      <li class="meeting-workflow-verify">
+        <h3 data-i18n="workflow.step5.title">先核对原话，再发待办</h3>
+        <p data-i18n="workflow.step5.desc">
+          打开行动项对应的转写引用，核对会议里真正说过的负责人和截止时间。确认后，再分享带引文纪要，或保存提醒与日历草稿。
+        </p>
+        <div class="meeting-workflow-example">
+          <h4 data-i18n="workflow.step5.example.title">虚构会议示例</h4>
+          <dl>
+            <div>
+              <dt data-i18n="workflow.step5.example.sourceLabel">会议原话</dt>
+              <dd><q data-i18n="workflow.step5.example.source">这一版产品页由小明负责，周五前交预览。</q></dd>
+            </div>
+            <div>
+              <dt data-i18n="workflow.step5.example.actionLabel">提取行动项</dt>
+              <dd data-i18n="workflow.step5.example.action">小明：周五前提交产品页预览。</dd>
+            </div>
+            <div>
+              <dt data-i18n="workflow.step5.example.verifyLabel">核对结果</dt>
+              <dd data-i18n="workflow.step5.example.verify">点击引用回到转写，确认负责人 = 小明、截止 = 周五。核对无误后，可分享带引文纪要，或保存后续提醒与日历草稿。</dd>
+            </div>
+          </dl>
+        </div>
+      </li>
     </ol>
     <div class="meeting-workflow-actions">
       <a class="btn-secondary" href="watch-to-iphone-workflow.html" data-i18n="workflow.guideLink" data-workflow-guide-link>查看手表同步与离线指南</a>

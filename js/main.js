@@ -62,7 +62,20 @@ const translations = {
       step1: "开始录音：在 Apple Watch 上开启独立录音，让 iPhone 留在口袋里。",
       step2: "标记重点：听到决定、报价或任务分配时，在手表上使用双指互点标记时间点。",
       step3: "回到 iPhone：查看录音并使用设备端语音识别转写。转写在设备本地完成；音频不会上传到时扣服务器。",
-      step4: "整理下一步：可用本机 Local AI 或你配置的 AI 端点生成纪要，再检查负责人、截止时间和日历安排，只保存确认过的提醒或日历草稿。",
+      step4: "整理下一步：用本机 Local AI 或你配置的 AI 端点生成纪要和行动项，并整理为可编辑的后续提醒或日历草稿。",
+      step5: {
+        title: "先核对原话，再发待办",
+        desc: "打开行动项对应的转写引用，核对会议里真正说过的负责人和截止时间。确认后，再分享带引文纪要，或保存提醒与日历草稿。",
+        example: {
+          title: "虚构会议示例",
+          sourceLabel: "会议原话",
+          source: "这一版产品页由小明负责，周五前交预览。",
+          actionLabel: "提取行动项",
+          action: "小明：周五前提交产品页预览。",
+          verifyLabel: "核对结果",
+          verify: "点击引用回到转写，确认负责人 = 小明、截止 = 周五。核对无误后，可分享带引文纪要，或保存后续提醒与日历草稿。"
+        }
+      },
       guideLink: "查看手表同步与离线指南"
     },
     otherApps: {
@@ -144,7 +157,20 @@ const translations = {
       step1: "Start recording: begin an independent recording on Apple Watch and keep your iPhone in your pocket.",
       step2: "Mark key moments: when a decision, quote, or task comes up, use the two-finger Double Tap gesture on your watch to add a timestamp.",
       step3: "Return to iPhone: review the recording and transcribe it with on-device speech recognition. Transcription runs locally; audio is not uploaded to a WristMark server.",
-      step4: "Prepare follow-ups: use on-device Local AI or an endpoint you configured to draft meeting notes. Review owners, due dates, and calendar details, then save only the reminders or calendar drafts you approve.",
+      step4: "Prepare follow-ups: use on-device Local AI or an endpoint you configured to draft meeting notes and action items, then turn them into editable reminders or calendar drafts.",
+      step5: {
+        title: "Verify the source words before sending the action",
+        desc: "Open the transcript citation linked to an action item to verify the owner and due date actually spoken in the meeting. After your review, share cited notes or save the approved reminder or calendar draft.",
+        example: {
+          title: "Fictional meeting example",
+          sourceLabel: "Source words",
+          source: "For this product-page version, Alex owns the work and will deliver the preview by Friday.",
+          actionLabel: "Extracted action",
+          action: "Alex: submit the product page preview by Friday.",
+          verifyLabel: "After verification",
+          verify: "Open the citation to confirm owner = Alex and due date = Friday. Once confirmed, share the cited meeting notes or save the follow-up reminder or calendar draft."
+        }
+      },
       guideLink: "Watch Sync &amp; Offline Guide"
     },
     otherApps: {
@@ -181,12 +207,12 @@ const pageMeta = {
   zh: {
     siteName: "时扣 WristMark",
     title: "时扣 WristMark — Apple Watch 会议录音与离线转写",
-    description: "时扣 WristMark 是 Apple Watch 与 iPhone 配套的会议录音 App：在手表上录音并标记重点，在 iPhone 本地离线转写、整理纪要与后续行动。"
+    description: "时扣 WristMark 是 Apple Watch 与 iPhone 配套的会议录音 App：在手表上录音并标记重点，在 iPhone 本地离线转写、打开对应原文引用核对负责人和截止时间，再分享带引文纪要或保存后续事项。"
   },
   en: {
     siteName: "WristMark",
     title: "WristMark - Wrist Recording, Offline Transcription, and Actionable Meeting Notes",
-    description: "A private meeting companion for iPhone and your watch. Record from your wrist, mark key moments, transcribe offline, and turn meeting notes into reminders and calendar drafts."
+    description: "A private meeting companion for iPhone and your watch. Record key moments, transcribe offline, open transcript citations to verify owners and due dates, and share cited notes or save approved follow-ups."
   }
 };
 

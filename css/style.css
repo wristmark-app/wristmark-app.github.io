@@ -104,6 +104,10 @@ h1, h2, h3, h4 {
   color: var(--color-text-primary);
 }
 
+.nav-links button {
+  white-space: nowrap;
+}
+
 /* Buttons */
 .btn-primary {
   background-color: var(--color-button-bg);
@@ -115,6 +119,7 @@ h1, h2, h3, h4 {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+  white-space: nowrap;
   transition: transform 0.2s ease;
 }
 
@@ -132,6 +137,7 @@ h1, h2, h3, h4 {
   text-decoration: none;
   display: inline-flex;
   align-items: center;
+  white-space: nowrap;
   transition: all 0.2s ease;
 }
 
@@ -232,6 +238,55 @@ h1, h2, h3, h4 {
   margin: 0.9rem 0;
   line-height: 1.75;
   color: var(--color-text-secondary);
+}
+
+.meeting-workflow-verify h3 {
+  color: var(--color-text-primary);
+  font-size: 1.08rem;
+  line-height: 1.5;
+}
+
+.meeting-workflow-verify > p {
+  margin: 0.35rem 0 0;
+}
+
+.meeting-workflow-example {
+  margin-top: 1rem;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  background-color: var(--color-surface);
+  overflow-wrap: anywhere;
+}
+
+.meeting-workflow-example h4 {
+  margin-bottom: 0.75rem;
+  color: var(--color-accent-warm);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.meeting-workflow-example dl {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.meeting-workflow-example dl > div {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.meeting-workflow-example dt {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+.meeting-workflow-example dd {
+  min-width: 0;
+  margin: 0;
 }
 
 .meeting-workflow-actions {
@@ -940,6 +995,15 @@ h1, h2, h3, h4 {
     padding-right: 1rem;
   }
 
+  .meeting-workflow-example {
+    padding: 1rem;
+  }
+
+  .meeting-workflow-example dl > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
+  }
+
   .store-screenshot-grid {
     display: flex;
     gap: 1rem;
@@ -957,6 +1021,11 @@ h1, h2, h3, h4 {
 
   .bento-card {
     padding: 1.4rem;
+  }
+
+  .card-tag {
+    font-size: 0.74rem;
+    letter-spacing: 0.035em;
   }
 }
 
@@ -997,6 +1066,7 @@ h1, h2, h3, h4 {
   color: var(--color-accent);
   margin-bottom: 0.5rem;
   display: block;
+  white-space: nowrap;
 }
 
 /* Device Mockups (Pure CSS) */
