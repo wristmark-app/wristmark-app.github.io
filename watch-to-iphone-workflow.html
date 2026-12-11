@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta name="color-scheme" content="light dark">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apple Watch 独立录音、传回 iPhone 与离线能力指南 - 时扣 WristMark</title>
+  <meta name="description" content="详细了解时扣 WristMark 真实工作流：Apple Watch 离开手机能否独立录音、录音何时通过蓝牙或点对点 Wi-Fi 传回 iPhone、转写翻译与本地 AI 的离线前提条件及设备要求。">
+  <link rel="canonical" href="https://wristmark-app.github.io/watch-to-iphone-workflow.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://wristmark-app.github.io/watch-to-iphone-workflow.html">
+  <link rel="alternate" hreflang="en" href="https://wristmark-app.github.io/en/watch-to-iphone-workflow.html">
+  <link rel="alternate" hreflang="x-default" href="https://wristmark-app.github.io/watch-to-iphone-workflow.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="时扣 WristMark">
+  <meta property="og:url" content="https://wristmark-app.github.io/watch-to-iphone-workflow.html">
+  <meta property="og:title" content="Apple Watch 独立录音、传回 iPhone 与离线能力指南 - 时扣 WristMark">
+  <meta property="og:description" content="详细了解时扣 WristMark 真实工作流：Apple Watch 离开手机能否独立录音、录音何时通过蓝牙或点对点 Wi-Fi 传回 iPhone、转写翻译与本地 AI 的离线前提条件及设备要求。">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://wristmark-app.github.io/apple-touch-icon.png">
+  <meta property="og:image:alt" content="时扣应用图标">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Apple Watch 独立录音、传回 iPhone 与离线能力指南 - 时扣 WristMark">
+  <meta name="twitter:description" content="详细了解时扣 WristMark 真实工作流：Apple Watch 离开手机能否独立录音、录音何时通过蓝牙或点对点 Wi-Fi 传回 iPhone、转写翻译与本地 AI 的离线前提条件及设备要求。">
+  <meta name="twitter:image" content="https://wristmark-app.github.io/apple-touch-icon.png">
+  <meta name="twitter:image:alt" content="时扣应用图标">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://wristmark-app.github.io/watch-to-iphone-workflow.html#article",
+        "headline": "Apple Watch 独立录音、传回 iPhone 与离线能力完整指南",
+        "description": "详细了解时扣 WristMark 真实工作流：Apple Watch 离开手机能否独立录音、录音何时通过蓝牙或点对点 Wi-Fi 传回 iPhone、转写翻译与本地 AI 的离线前提条件及设备要求。",
+        "inLanguage": "zh-Hans",
+        "url": "https://wristmark-app.github.io/watch-to-iphone-workflow.html",
+        "mainEntityOfPage": "https://wristmark-app.github.io/watch-to-iphone-workflow.html",
+        "image": "https://wristmark-app.github.io/apple-touch-icon.png",
+        "author": {
+          "@type": "Organization",
+          "name": "WristMark",
+          "url": "https://wristmark-app.github.io/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "WristMark",
+          "url": "https://wristmark-app.github.io/"
+        },
+        "about": {
+          "@type": "SoftwareApplication",
+          "@id": "https://wristmark-app.github.io/#software",
+          "name": "时扣 WristMark"
+        }
+      },
+      {
+        "@type": "HowTo",
+        "@id": "https://wristmark-app.github.io/watch-to-iphone-workflow.html#howto",
+        "name": "时扣 Apple Watch 录音传回 iPhone 与离线处理流程",
+        "description": "从手表独立开启录音、通过本地无线链路传回 iPhone，到设备端转写、离线翻译与本地 AI 纪要生成的完整步骤。",
+        "inLanguage": "zh-Hans",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "在 Apple Watch 独立开始录音",
+            "text": "打开手表上的独立 watchOS 应用即可开始并保存 16 kHz 单声道 AAC .m4a 会议录音，码率 32 kbps，无需携带手机或联网。建议尽量保持手表应用在前台以降低系统中断风险。"
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "分段或结束后自动传回 iPhone",
+            "text": "录音分段或结束时，手表通过 WatchConnectivity 的后台 transferFile 队列走本地蓝牙或点对点 Wi-Fi 自动传回 iPhone，无需互联网。靠近且两端保持前台可主动推动同步，手机端下拉刷新可触发缺失片段补拉。"
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "在 iPhone 本地完成语音转文字",
+            "text": "音频文件不会上传到时扣服务器。iOS 26.0 及以上使用内置 SpeechTranscriber，iOS 18.0 及以上可使用系统语音识别，多片段批量恢复时按顺序串行或限流转写。"
+          },
+          {
+            "@type": "HowToStep",
+            "position": 4,
+            "name": "下载语言包后离线翻译转录文本",
+            "text": "在 iOS 18.0 及以上使用系统本地翻译框架，先联网下载源语言和目标语言离线包，之后即可在无网环境下翻译转录文本。"
+          },
+          {
+            "@type": "HowToStep",
+            "position": 5,
+            "name": "选择本地 AI 或自定义云端端点整理纪要",
+            "text": "在设置中进入 AI 模型联网下载 Gemma 4 E2B-it 约 2.59 GB、Gemma 4 E4B-it 约 3.66 GB 的 .litertlm 模型或手动导入兼容文件并测试通过后，摘要、智能编辑、润色和会议问答均可离线运行；也可配置自定义 OpenAI 兼容端点，仅发送所需文本且不上传音频。"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://wristmark-app.github.io/watch-to-iphone-workflow.html#faq",
+        "inLanguage": "zh-Hans",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Apple Watch 录音时可以离开手机、不联网吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "可以。手表端是独立 watchOS 应用，可在 Apple Watch 上独立开启并保存 16 kHz 单声道 AAC .m4a 录音，码率 32 kbps，过程不依赖手机在旁也不需要联网。虽然支持后台录音，但受 watchOS 后台任务与系统音频中断策略限制，建议尽量将手表端时扣保持在前台。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "手表录音什么时候传回 iPhone，一定要联网或双端亮屏吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "录音分段或结束时，手表会自动将音频加入 WatchConnectivity 后台 transferFile 队列，通过本地蓝牙或点对点 Wi-Fi 传回 iPhone，不需要互联网或蜂窝网络，任一端退到后台也可由系统调度继续传输。若双端靠近并同时保持前台打开，可通过可达状态即时消息路径主动推动同步；在 iPhone 首页下拉刷新也会触发缺失音频补拉，同步期间支持锁屏与灵动岛 Live Activity 进度显示。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "语音转写、翻译和 AI 纪要哪些步骤可以完全离线？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "手表录音和 WatchConnectivity 传回手机本身无需互联网。iPhone 语音转文字在本地处理且不上传音频，部分语种资源可能需要事先联网由 iOS 下载，iOS 18 传统语音识别路径下是否完全离线取决于系统语音资源与设置。转录翻译需 iOS 18.0 及以上并预先联网下载源语言与目标语言离线包。本地 AI 需先在设置 AI 模型联网下载或导入兼容 .litertlm 模型并测试通过，之后摘要、智能编辑、润色和会议问答均可完全离线运行。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "使用全流程和本地 AI 对设备、系统与空间有什么要求？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "iPhone 需要 iOS 18.0 或更高版本，iOS 26.0 及以上启用内置 SpeechTranscriber；Apple Watch 需要 watchOS 10.1 或更高版本并配对兼容 iPhone。使用本地 AI 需预留充足存储空间，Gemma 4 E2B-it 约 2.59 GB、Gemma 4 E4B-it 约 3.66 GB，并需预留解压校验冗余空间以及足够的运行内存；内存较紧张的设备建议优先选用 E2B 或配置云端 AI 端点。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "没有 Apple Watch 可以使用时扣进行本地转写和纪要整理吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "可以。没有 Apple Watch 时，可通过系统分享菜单将其他录音工具产生的 .m4a、.mp3、.wav、.aiff 或 .caf 音频导入 iPhone 上的时扣继续转写和整理。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <nav class="navbar" id="site-nav">
+    <div class="navbar-brand" style="font-weight: 700; letter-spacing: -0.02em; font-size: 1.2rem;">
+      <a href="index.html" class="navbar-brand-link">
+        <img src="icons/variants/AppIcon_Default.svg" alt="时扣图标" style="width: 28px; height: 28px; border-radius: 6px;">
+        <span class="text-gradient">时扣</span>
+      </a>
+    </div>
+    <div class="nav-links" style="display: flex; gap: 1rem; align-items: center;">
+      <a href="index.html">首页</a>
+      <a href="support.html">获得支持</a>
+      <a href="legal/privacy.html">隐私安全</a>
+      <a href="en/watch-to-iphone-workflow.html" class="nav-lang-link" lang="en" hreflang="en">English</a>
+    </div>
+  </nav>
+
+  <main class="guide-main">
+    <header class="guide-hero">
+      <div class="section-kicker">真实流程指南</div>
+      <h1 class="text-gradient">手表独立录音、传回 iPhone 与离线能力全解</h1>
+      <p class="guide-lead">
+        买前最关心的问题一次讲清楚：Apple Watch 离开手机能否单独开录、音频什么时候传回 iPhone、每一步离线需要提前准备什么，以及 iOS、watchOS、存储与内存要求。
+      </p>
+      <div class="guide-hero-actions">
+        <a href="https://apps.apple.com/cn/app/%E6%97%B6%E6%89%A3/id6762519498" class="btn-primary">前往 App Store 下载</a>
+        <a href="#offline-matrix" class="btn-secondary">查看离线能力清单</a>
+      </div>
+      <nav class="guide-toc" aria-label="页面章节导航">
+        <a href="#watch-recording">手表独立录音</a>
+        <a href="#watch-to-iphone-sync">何时传回手机</a>
+        <a href="#offline-matrix">离线前置条件</a>
+        <a href="#ai-modes">本地与云端 AI</a>
+        <a href="#requirements">设备与无表方案</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+    </header>
+
+    <section class="guide-section" aria-labelledby="overview-title">
+      <div class="guide-section-header">
+        <div class="section-kicker">结论速览</div>
+        <h2 id="overview-title">四个核心问题的真实答案</h2>
+        <p>以下内容均基于时扣实际实现机制整理，不虚构规格，也不把后台系统调度说成绝对即时。</p>
+      </div>
+      <div class="guide-summary-grid">
+        <article class="guide-card">
+          <span class="card-tag">1 · 独立录音</span>
+          <h3>离开手机与网络也能直接开录</h3>
+          <p>手表端是独立 watchOS 应用，可在 Apple Watch 上独立开始并保存 16 kHz 单声道 AAC .m4a 录音，码率 32 kbps，过程中不需要手机在旁，也无需联网。</p>
+        </article>
+        <article class="guide-card">
+          <span class="card-tag" style="color: var(--color-tag-highlight);">2 · 传回时机</span>
+          <h3>分段或结束时排队回传 iPhone</h3>
+          <p>手表通过 WatchConnectivity 的后台 transferFile 队列自动传回音频，走本地蓝牙或点对点 Wi-Fi，不需要互联网，任一端退到后台也可由系统调度继续传输。</p>
+        </article>
+        <article class="guide-card">
+          <span class="card-tag" style="color: var(--color-tag-private);">3 · 离线边界</span>
+          <h3>录音与传输天生离线，AI 与翻译可预下载</h3>
+          <p>语音转文字在 iPhone 本地运行，音频不上传服务器；下载系统翻译语言包与本地 Gemma 4 模型并测试通过后，翻译、纪要、润色与问答都能离线完成。</p>
+        </article>
+        <article class="guide-card">
+          <span class="card-tag" style="color: var(--color-tag-import);">4 · 设备门槛</span>
+          <h3>iOS 18.0 与 watchOS 10.1 起步</h3>
+          <p>iPhone 需 iOS 18.0 或更高版本，iOS 26.0 及以上启用内置 SpeechTranscriber；Apple Watch 需 watchOS 10.1 或更高版本；本地模型约需 2.59 GB 至 3.66 GB 起可用空间。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="watch-recording" class="guide-section" aria-labelledby="watch-recording-title">
+      <div class="guide-section-header">
+        <div class="section-kicker">第一步 · 手表端录音</div>
+        <h2 id="watch-recording-title">Apple Watch 能否离开 iPhone 独立录音</h2>
+        <p>可以。时扣的手表端是一个独立 watchOS 应用，不是手机的遥控器，录音文件先保存在手表本地。</p>
+      </div>
+      <div class="guide-feature-panel">
+        <div class="guide-feature-copy">
+          <h3>无需手机在旁，也无需联网</h3>
+          <p>在会议室、户外走访或临时无法拿手机的场景，直接抬起手腕即可开始并保存会议录音。</p>
+          <ul>
+            <li><strong>音频规格：</strong>录制成 16 kHz 单声道 AAC 格式的 .m4a 音频，码率为 32 kbps，兼顾语音清晰度与手表本地及无线传输体积。</li>
+            <li><strong>离线独立：</strong>开录、打点标记与保存全程在 Apple Watch 本地执行，不要求 iPhone 保持在身边，也不需要蜂窝网络或互联网。</li>
+            <li><strong>前台建议：</strong>虽然支持 watchOS 后台录音，但受 watchOS 后台任务配额与系统音频中断策略限制，实际使用时建议尽量将手表上的时扣保持在前台，以降低录音被系统中断的风险。</li>
+          </ul>
+        </div>
+        <div class="guide-feature-media">
+          <div class="device-watch">
+            <div class="screen">
+              <img src="screenshoots/cn/aw_recording.png" alt="Apple Watch 上的时扣录音中界面">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="watch-to-iphone-sync" class="guide-section" aria-labelledby="sync-title">
+      <div class="guide-section-header">
+        <div class="section-kicker">第二步 · 传输回 iPhone</div>
+        <h2 id="sync-title">录音什么时候传回 iPhone，怎么让同步更主动</h2>
+        <p>传回手机依赖苹果系统自带的 WatchConnectivity 框架，在本地设备之间完成，不经过互联网或时扣服务器。</p>
+      </div>
+      <ol class="guide-step-list">
+        <li class="guide-step-item">
+          <span class="guide-step-num">1</span>
+          <h3>分段或结束即入队</h3>
+          <p>当录音按段轮转或点击结束时，手表自动把音频文件加入 WatchConnectivity 后台 transferFile 传输队列，准备送回配对的 iPhone。</p>
+        </li>
+        <li class="guide-step-item">
+          <span class="guide-step-num">2</span>
+          <h3>走本地蓝牙或点对点 Wi-Fi</h3>
+          <p>文件传输直接通过本地蓝牙或点对点 Wi-Fi 进行，无需互联网或蜂窝网络；即使手表或手机退回后台，系统也会按调度继续完成传输。</p>
+        </li>
+        <li class="guide-step-item">
+          <span class="guide-step-num">3</span>
+          <h3>双端前台靠近可主动推动</h3>
+          <p>当 Apple Watch 与 iPhone 靠近，且两端都保持打开时扣前台页面时，可达状态即时消息路径会更主动地推动同步并补拉缺失片段。</p>
+        </li>
+        <li class="guide-step-item">
+          <span class="guide-step-num">4</span>
+          <h3>下拉刷新补拉与灵动岛进度</h3>
+          <p>在 iPhone 首页下拉刷新，会重新读取上下文并向手表发送缺失音频补拉请求；同步期间可在锁屏与灵动岛 Live Activity 查看已收到音频片段进度。</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="offline-matrix" class="guide-section" aria-labelledby="offline-title">
+      <div class="guide-section-header">
+        <div class="section-kicker">第三步 · 离线矩阵</div>
+        <h2 id="offline-title">哪些步骤能完全离线，哪些需要提前准备</h2>
+        <p>真正上飞机、进保密会议室或断网前，建议对照下表提前确认一次语言资源和本地模型状态。</p>
+      </div>
+      <div class="guide-matrix-wrap">
+        <table class="guide-matrix">
+          <thead>
+            <tr>
+              <th>流程环节</th>
+              <th>离线可用性</th>
+              <th>前置条件与运行方式</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="流程环节"><strong>1. 手表独立录音</strong></td>
+              <td data-label="离线可用性"><span class="guide-status-badge">直接离线</span></td>
+              <td data-label="前置条件与运行方式">无需联网，也无需 iPhone 在旁；支持后台录音，但建议尽量保持手表端时扣在前台以降低系统中断风险。</td>
+            </tr>
+            <tr>
+              <td data-label="流程环节"><strong>2. 手表传回 iPhone</strong></td>
+              <td data-label="离线可用性"><span class="guide-status-badge">本地无线传输</span></td>
+              <td data-label="前置条件与运行方式">通过 WatchConnectivity 走本地蓝牙或点对点 Wi-Fi，无需互联网；任一端退到后台也可由系统调度继续传输，双端靠近并开在前台可更快主动推动和补拉。</td>
+            </tr>
+            <tr>
+              <td data-label="流程环节"><strong>3. iPhone 语音转文字</strong></td>
+              <td data-label="离线可用性"><span class="guide-status-badge">本地运行</span></td>
+              <td data-label="前置条件与运行方式">全部在 iPhone 本地处理，音频不上传时扣服务器。iOS 26.0 及以上使用内置 SpeechTranscriber；iOS 18.0 及以上也可使用系统语音识别。部分语种资源可能需要事先联网由 iOS 下载；iOS 18 传统路径下是否完全离线取决于系统语音资源与设置。多片段批量恢复时手机端会按顺序串行或限流转写。</td>
+            </tr>
+            <tr>
+              <td data-label="流程环节"><strong>4. 转录文本翻译</strong></td>
+              <td data-label="离线可用性"><span class="guide-status-badge">预下载后离线</span></td>
+              <td data-label="前置条件与运行方式">使用 iPhone 系统本地翻译框架，需 iOS 18.0 及以上。使用前需先在联网状态下下载对应的源语言与目标语言离线包，语言包就绪后即可离线翻译。</td>
+            </tr>
+            <tr>
+              <td data-label="流程环节"><strong>5. 本地 AI 纪要与问答</strong></td>
+              <td data-label="离线可用性"><span class="guide-status-badge">预下载测试后离线</span></td>
+              <td data-label="前置条件与运行方式">先在 设置 → AI 模型 联网下载本地模型或手动导入兼容 .litertlm 文件，并测试通过；之后摘要生成、智能编辑、转录润色和会议问答均可完全离线运行。运行本地 AI 时需保持 iPhone 端时扣在前台。</td>
+            </tr>
+            <tr>
+              <td data-label="流程环节"><strong>6. 云端自定义 AI 端点</strong></td>
+              <td data-label="离线可用性"><span class="guide-status-badge">必须联网</span></td>
+              <td data-label="前置条件与运行方式">必须连接互联网；仅将当前请求所需文本发往用户自行配置的 OpenAI 兼容 Base URL，从不上传音频文件。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="ai-modes" class="guide-section" aria-labelledby="ai-modes-title">
+      <div class="guide-section-header">
+        <div class="section-kicker">第四步 · AI 处理路线</div>
+        <h2 id="ai-modes-title">本地离线 AI 与自定义云端 AI 怎么选</h2>
+        <p>你可以按隐私要求、设备存储和内存条件，在两套 AI 方案之间自由切换。</p>
+      </div>
+      <div class="guide-split-grid">
+        <article class="guide-card">
+          <span class="card-tag" style="color: var(--color-tag-private);">本地 AI · 完全离线</span>
+          <h3>Gemma 4 E2B-it 与 E4B-it 本地模型</h3>
+          <p>在「设置 → AI 模型」联网下载并测试通过后，纪要整理完全不离开你的 iPhone。</p>
+          <ul>
+            <li><strong>模型选择：</strong>可选 Gemma 4 E2B-it 约 2.59 GB 或 Gemma 4 E4B-it 约 3.66 GB 的 .litertlm 模型；也支持手动导入兼容的 .litertlm 文件。</li>
+            <li><strong>覆盖功能：</strong>测试通过后，摘要生成、智能编辑、转录润色和会议问答均可在断网环境运行。</li>
+            <li><strong>运行注意：</strong>运行本地 AI 时需保持 iPhone 上的时扣位于前台，以便本地推理稳定完成。</li>
+          </ul>
+        </article>
+        <article class="guide-card">
+          <span class="card-tag" style="color: var(--color-tag-calendar);">云端 AI · 自控端点</span>
+          <h3>自定义 OpenAI 兼容 Base URL</h3>
+          <p>当设备可用空间或运行内存较紧张，或你有自己的兼容接口时，可以启用云端路径。</p>
+          <ul>
+            <li><strong>仅发文本：</strong>请求时只把当前处理所需的转录文本等文本内容发往你配置的 Base URL。</li>
+            <li><strong>音频不出设备：</strong>录音音频文件留在本机，不会上传到时扣服务器或第三方端点。</li>
+            <li><strong>网络要求：</strong>调用云端或自定义端点时，iPhone 需要保持联网。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="requirements" class="guide-section" aria-labelledby="requirements-title">
+      <div class="guide-section-header">
+        <div class="section-kicker">设备要求与替代方案</div>
+        <h2 id="requirements-title">系统版本、存储内存与无 Apple Watch 使用方式</h2>
+        <p>先核对系统版本和剩余空间，再决定是否需要导入本地模型或直接从其他录音工具导入音频。</p>
+      </div>
+      <div class="guide-split-grid">
+        <article class="guide-card">
+          <span class="card-tag">系统与硬件要求</span>
+          <h3>iPhone、Apple Watch 与本地 AI 资源</h3>
+          <ul>
+            <li><strong>iPhone 系统：</strong>需 iOS 18.0 或更高版本，用于系统翻译框架和本地模型管理；升级至 iOS 26.0 及以上可启用内置 SpeechTranscriber。</li>
+            <li><strong>Apple Watch 系统：</strong>需 watchOS 10.1 或更高版本，并与兼容的 iPhone 配对。</li>
+            <li><strong>存储空间：</strong>使用本地 AI 需预留足够可用存储空间，E2B 约 2.59 GB、E4B 约 3.66 GB，同时还需为解压与校验保留冗余空间。</li>
+            <li><strong>运行内存：</strong>本地大模型依赖充足的设备运行内存；内存较紧张的设备建议优先选择更轻量的 E2B，或改用自定义云端 AI 端点。</li>
+          </ul>
+        </article>
+        <article class="guide-card">
+          <span class="card-tag" style="color: var(--color-tag-import);">没有 Apple Watch</span>
+          <h3>直接导入已有录音继续本地转写</h3>
+          <p>即使手边没有 Apple Watch，你依然可以使用 iPhone 上的时扣完成本地转写、翻译和纪要整理。</p>
+          <ul>
+            <li><strong>系统分享导入：</strong>在其他录音应用或文件里，通过系统分享菜单把音频直接发送给时扣。</li>
+            <li><strong>支持格式：</strong>支持导入 .m4a、.mp3、.wav、.aiff 与 .caf 音频文件。</li>
+            <li><strong>后续一致：</strong>导入后的音频同样在 iPhone 本地完成语音转文字，并可继续使用离线翻译、本地 AI 或云端 AI 整理纪要。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="faq" class="guide-section" aria-labelledby="faq-title">
+      <div class="guide-section-header">
+        <div class="section-kicker">常见问题</div>
+        <h2 id="faq-title">同步、离线与排查常见疑问</h2>
+      </div>
+      <div class="guide-faq-list">
+        <article class="guide-faq-item">
+          <h3>手表录完一直没出现在 iPhone 上，怎样快速推动同步？</h3>
+          <p>把 Apple Watch 与 iPhone 放近，在两台设备上都打开时扣并保持前台，让 WatchConnectivity 通过可达状态即时消息路径主动推动同步；同时在 iPhone 首页下拉刷新，会重新读取上下文并向手表发送缺失音频补拉请求。若正在同步，也可在锁屏和灵动岛 Live Activity 看到已收到音频片段进度。</p>
+        </article>
+        <article class="guide-faq-item">
+          <h3>断网前需要做哪些检查，才能确保全程离线可用？</h3>
+          <p>第一，在 iPhone 上先试录或确认目标语种的系统语音识别资源已就绪；第二，如需翻译，在有网时下载好源语言和目标语言的 iOS 系统翻译离线包；第三，如需本地生成纪要与问答，在「设置 → AI 模型」完成 Gemma 4 E2B-it 或 E4B-it 模型下载或兼容 .litertlm 文件导入，并确认测试通过。</p>
+        </article>
+        <article class="guide-faq-item">
+          <h3>批量补拉多段录音后，手机端转写为什么看起来是逐段进行的？</h3>
+          <p>当一次从手表恢复多个音频片段时，手机端会对系统语音转写做按顺序串行或限流调度，避免多个转写任务同时争抢系统语音资源，保证每段录音都能稳定完成转写。</p>
+        </article>
+        <article class="guide-faq-item">
+          <h3>需要模型下载排查或隐私细节，还可以看哪里？</h3>
+          <p>你可以阅读 <a href="support.html" class="guide-inline-link">应用支持页面</a> 了解模型下载异常排查，或查看 <a href="legal/privacy.html" class="guide-inline-link">隐私政策</a> 了解本地处理与自定义端点的数据边界。</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <nav id="hddevteam-cross-promo" data-current="wristmark" data-picks="scriptpace,inspirationdraft,displaypreset" data-lang="zh-Hans" data-limit="3" aria-label="由 HDDevTeam 打造的其他工具">
+    <p>更多 HDDevTeam 应用</p>
+    <p><a href="https://scriptpace.github.io/">稿随</a> · <a href="https://inspiration-draft.github.io/">灵感树洞</a> · <a href="https://displayset.github.io/">DisplayPreset</a></p>
+  </nav>
+  <script defer src="https://hddevteam.github.io/assets/js/cross-promo.js"></script>
+
+  <footer style="margin-top: 4rem; padding: 3rem 0; border-top: 1px solid var(--color-border); text-align: center;">
+    <div class="footer-links">
+      <a href="index.html">首页</a>
+      <a href="legal/privacy.html">隐私政策</a>
+      <a href="legal/terms.html">使用条款</a>
+      <a href="https://apps.apple.com/cn/app/%E6%97%B6%E6%89%A3/id6762519498">App Store</a>
+      <a href="support.html">应用支持</a>
+      <a href="en/watch-to-iphone-workflow.html" lang="en" hreflang="en">English</a>
+      <a href="https://hddevteam.github.io/">全部产品与开源项目</a>
+    </div>
+    <div style="font-size: 0.8rem; opacity: 0.4;">
+      &copy; 2026 WristMark. All rights reserved.<br>iPhone and Apple Watch are trademarks of Apple Inc., registered in the U.S. and other countries.
+    </div>
+  </footer>
+
+</body>
+</html>

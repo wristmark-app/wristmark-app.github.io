@@ -15,6 +15,8 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE_URL = "https://wristmark-app.github.io"
 PAGES = {
     "/": "index.html",
+    "/watch-to-iphone-workflow.html": "watch-to-iphone-workflow.html",
+    "/en/watch-to-iphone-workflow.html": "en/watch-to-iphone-workflow.html",
     "/support.html": "support.html",
     "/legal/accessibility.html": "legal/accessibility.html",
     "/legal/privacy.html": "legal/privacy.html",
@@ -22,13 +24,20 @@ PAGES = {
 }
 PAGE_LANGUAGES = {
     "/": "zh-Hans",
+    "/watch-to-iphone-workflow.html": "zh-Hans",
+    "/en/watch-to-iphone-workflow.html": "en",
     "/support.html": "en",
     "/legal/accessibility.html": "en",
     "/legal/privacy.html": "en",
     "/legal/terms.html": "en",
 }
+GUIDE_ROUTES = (
+    "/watch-to-iphone-workflow.html",
+    "/en/watch-to-iphone-workflow.html",
+)
 SITEMAP_NAMESPACE = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 ENGLISH_COPY_RESTRICTION = re.compile(r"[\u3400-\u9fff\uf900-\ufaff()（）]")
+CHINESE_PARENTHETICAL_LATIN = re.compile(r"[（(][^）)]*[A-Za-z][^）)]*[）)]")
 CROSS_PROMO_SCRIPT = "https://hddevteam.github.io/assets/js/cross-promo.js"
 
 
@@ -40,16 +49,21 @@ class SEOHTMLParser(HTMLParser):
         self.meta_by_name = {}
         self.meta_by_property = {}
         self.canonicals = []
+        self.alternates = {}
         self.ids = set()
         self.script_sources = []
+        self.link_hrefs = []
         self.h1_count = 0
         self.h3_count = 0
         self.images_without_alt = 0
         self.image_alts = []
+        self.aria_labels = []
+        self.data_labels = []
         self.app_icons = []
         self.visible_text_parts = []
         self.app_links = []
         self.app_languages = []
+        self.cross_promo_langs = []
         self.json_ld_parts = []
         self._in_title = False
         self._in_script = False
@@ -76,8 +90,12 @@ class SEOHTMLParser(HTMLParser):
                 self.meta_by_name[name.lower()] = attrs.get("content", "")
             if prop:
                 self.meta_by_property[prop.lower()] = attrs.get("content", "")
-        elif tag == "link" and "canonical" in attrs.get("rel", "").lower().split():
-            self.canonicals.append(attrs.get("href", ""))
+        elif tag == "link":
+            rels = attrs.get("rel", "").lower().split()
+            if "canonical" in rels:
+                self.canonicals.append(attrs.get("href", ""))
+            if "alternate" in rels and attrs.get("hreflang"):
+                self.alternates.setdefault(attrs["hreflang"], []).append(attrs.get("href", ""))
         elif tag == "h1":
             self.h1_count += 1
         elif tag == "h3":
@@ -100,7 +118,10 @@ class SEOHTMLParser(HTMLParser):
                 self.images_without_alt += 1
         elif "data-app-language" in attrs:
             self.app_languages.append(attrs["data-app-language"])
-        elif "data-app-directory-link" in attrs:
+
+        if tag == "a" and attrs.get("href"):
+            self.link_hrefs.append(attrs["href"])
+        if "data-app-directory-link" in attrs:
             self.app_links.append(
                 (
                     attrs.get("href", ""),
@@ -109,8 +130,14 @@ class SEOHTMLParser(HTMLParser):
                 )
             )
 
+        if attrs.get("aria-label"):
+            self.aria_labels.append(attrs["aria-label"])
+        if attrs.get("data-label"):
+            self.data_labels.append(attrs["data-label"])
         if attrs.get("id"):
             self.ids.add(attrs["id"])
+            if attrs["id"] == "hddevteam-cross-promo":
+                self.cross_promo_langs.append(attrs.get("data-lang", ""))
         if tag == "script" and attrs.get("type") == "application/ld+json":
             self._in_json_ld = True
             self._current_json_ld = []
@@ -152,13 +179,30 @@ def expected_canonical(route):
     return f"{BASE_URL}{route}" if route != "/" else f"{BASE_URL}/"
 
 
+def extract_json_strings(value):
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, list):
+        for item in value:
+            yield from extract_json_strings(item)
+    elif isinstance(value, dict):
+        for key, item in value.items():
+            if not key.startswith("@"):
+                yield from extract_json_strings(item)
+
+
 def check_page(route, filename):
     path = ROOT / filename
     require(path.is_file(), f"missing page {filename}")
     page = parse_page(path)
     canonical = expected_canonical(route)
+    expected_lang = PAGE_LANGUAGES[route]
 
-    require(page.html_lang == PAGE_LANGUAGES[route], f"{filename} has the wrong language tag")
+    require(page.html_lang == expected_lang, f"{filename} has the wrong language tag")
+    viewport = page.meta_by_name.get("viewport", "").lower()
+    require("user-scalable=no" not in viewport, f"{filename} viewport must allow user zoom")
+    require("maximum-scale=1.0" not in viewport, f"{filename} viewport must not cap zoom")
+
     title = "".join(page.title_parts).strip()
     description = page.meta_by_name.get("description", "").strip()
     require(title, f"{filename} has no title")
@@ -181,6 +225,8 @@ def check_page(route, filename):
         require(page.meta_by_property.get(prop, "").strip(), f"{filename} is missing {prop}")
     require(page.meta_by_property["og:url"] == canonical, f"{filename} og:url does not match canonical")
     require(page.meta_by_property["og:title"] == title, f"{filename} og:title does not match its title")
+    expected_locale = "zh_CN" if expected_lang == "zh-Hans" else "en_US"
+    require(page.meta_by_property["og:locale"] == expected_locale, f"{filename} og:locale should be {expected_locale}")
 
     expected_twitter = (
         "twitter:card",
@@ -199,7 +245,14 @@ def check_page(route, filename):
     require(page.meta_by_name["twitter:image"] == og_image, f"{filename} Twitter and Open Graph images differ")
     require((ROOT / image_path.path.lstrip("/")).is_file(), f"{filename} social image does not exist locally")
 
-    if filename != "index.html":
+    json_ld_docs = [json.loads(part) for part in page.json_ld_parts]
+
+    if expected_lang == "en":
+        json_ld_strings = [
+            text
+            for doc in json_ld_docs
+            for text in extract_json_strings(doc)
+        ]
         english_copy = "\n".join(
             [
                 title,
@@ -208,11 +261,36 @@ def check_page(route, filename):
                 *page.meta_by_property.values(),
                 *page.visible_text_parts,
                 *page.image_alts,
+                *page.aria_labels,
+                *page.data_labels,
+                *json_ld_strings,
             ]
         )
         require(
             not ENGLISH_COPY_RESTRICTION.search(english_copy),
             f"{filename} English content contains CJK text or parentheses",
+        )
+    elif filename == "watch-to-iphone-workflow.html":
+        zh_json_ld_strings = [
+            text
+            for doc in json_ld_docs
+            for text in extract_json_strings(doc)
+        ]
+        zh_copy = "\n".join(
+            [
+                title,
+                description,
+                *page.meta_by_name.values(),
+                *page.meta_by_property.values(),
+                *page.visible_text_parts,
+                *page.image_alts,
+                *page.aria_labels,
+                *zh_json_ld_strings,
+            ]
+        )
+        require(
+            not CHINESE_PARENTHETICAL_LATIN.search(zh_copy),
+            f"{filename} Chinese content must not wrap English brand names or terms in parentheses",
         )
     return page
 
@@ -307,17 +385,66 @@ def check_structured_data(index_page):
     require(not {"offers", "aggregateRating", "price"} & app.keys(), "do not add unverified price or rating data")
 
 
+def check_bilingual_workflow_guides(pages):
+    expected_alternates = {
+        "zh-Hans": [expected_canonical("/watch-to-iphone-workflow.html")],
+        "en": [expected_canonical("/en/watch-to-iphone-workflow.html")],
+        "x-default": [expected_canonical("/watch-to-iphone-workflow.html")],
+    }
+    expected_switch_hrefs = {
+        "/watch-to-iphone-workflow.html": "en/watch-to-iphone-workflow.html",
+        "/en/watch-to-iphone-workflow.html": "../watch-to-iphone-workflow.html",
+    }
+
+    for route in GUIDE_ROUTES:
+        page = pages[route]
+        filename = PAGES[route]
+        expected_lang = PAGE_LANGUAGES[route]
+        canonical = expected_canonical(route)
+
+        require(page.alternates == expected_alternates, f"{filename} hreflang alternates are incomplete or mismatched")
+        require(
+            expected_switch_hrefs[route] in page.link_hrefs,
+            f"{filename} is missing in-page language switch link to {expected_switch_hrefs[route]}",
+        )
+        require("hddevteam-cross-promo" in page.ids, f"{filename} is missing HDDevTeam cross-promo nav")
+        require(page.cross_promo_langs == [expected_lang], f"{filename} cross-promo data-lang should be {expected_lang}")
+        require(CROSS_PROMO_SCRIPT in page.script_sources, f"{filename} is missing cross-promo script")
+
+        documents = [json.loads(part) for part in page.json_ld_parts]
+        graph = [item for document in documents for item in document.get("@graph", [])]
+        types = {item.get("@type") for item in graph}
+        require(
+            {"Article", "HowTo", "FAQPage"}.issubset(types),
+            f"{filename} JSON-LD must include Article, HowTo, and FAQPage",
+        )
+        for item in graph:
+            require(
+                not {"offers", "aggregateRating", "price"} & item.keys(),
+                f"{filename} JSON-LD must not add unverified price or rating data",
+            )
+            if "inLanguage" in item:
+                require(item["inLanguage"] == expected_lang, f"{filename} JSON-LD inLanguage mismatch")
+        article = next(item for item in graph if item.get("@type") == "Article")
+        require(article.get("url") == canonical, f"{filename} Article JSON-LD url mismatch")
+        howto = next(item for item in graph if item.get("@type") == "HowTo")
+        require(len(howto.get("step", [])) >= 4, f"{filename} HowTo JSON-LD should include complete steps")
+        faq = next(item for item in graph if item.get("@type") == "FAQPage")
+        require(len(faq.get("mainEntity", [])) >= 4, f"{filename} FAQPage JSON-LD should include verified questions")
+
+    require(
+        "watch-to-iphone-workflow.html" in pages["/"].link_hrefs,
+        "index.html must link to watch-to-iphone-workflow.html",
+    )
+    require(
+        "en/watch-to-iphone-workflow.html" in pages["/support.html"].link_hrefs,
+        "support.html must link to en/watch-to-iphone-workflow.html",
+    )
+
+
 def main():
     pages = {route: check_page(route, filename) for route, filename in PAGES.items()}
     home = pages["/"]
-    require(
-        "user-scalable=no" not in home.meta_by_name.get("viewport", "").lower(),
-        "homepage viewport must allow user zoom",
-    )
-    require(
-        "maximum-scale=1.0" not in home.meta_by_name.get("viewport", "").lower(),
-        "homepage viewport must not cap zoom",
-    )
     require(
         home.meta_by_name.get("google-site-verification"),
         "Google verification meta tag is missing",
@@ -327,7 +454,8 @@ def main():
     check_app_directory()
     check_sitemap()
     check_structured_data(home)
-    print(f"SEO checks passed for {len(PAGES)} pages, six static app links, and cross-promo coexistence.")
+    check_bilingual_workflow_guides(pages)
+    print(f"SEO checks passed for {len(PAGES)} pages, six static app links, bilingual guide links, and cross-promo coexistence.")
 
 
 if __name__ == "__main__":
