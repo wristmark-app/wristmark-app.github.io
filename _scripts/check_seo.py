@@ -411,6 +411,48 @@ def check_bilingual_workflow_guides(pages):
         require(page.cross_promo_langs == [expected_lang], f"{filename} cross-promo data-lang should be {expected_lang}")
         require(CROSS_PROMO_SCRIPT in page.script_sources, f"{filename} is missing cross-promo script")
 
+        visible_text = " ".join(page.visible_text_parts)
+        if expected_lang == "zh-Hans":
+            require(
+                "主 App 支持 iOS 18.0" in visible_text,
+                f"{filename} must state that the main app supports iOS 18.0",
+            )
+            require(
+                "iOS 26.0 及以上额外启用" in visible_text and "录后转写" in visible_text,
+                f"{filename} must distinguish iOS 26 live recording from iOS 18 post-recording transcription",
+            )
+            require(
+                "云端配置" in visible_text and "数据共享" in visible_text and "至少两场" in visible_text,
+                f"{filename} must state cross-meeting review's meeting, consent, and cloud configuration requirements",
+            )
+            require(
+                "需 iOS 26.0" not in visible_text and "全流程必须 iOS 26" not in visible_text,
+                f"{filename} must not imply that the full app workflow requires iOS 26",
+            )
+        else:
+            visible_text_lower = visible_text.lower()
+            require(
+                "main app supports ios 18.0" in visible_text_lower,
+                f"{filename} must state that the main app supports iOS 18.0",
+            )
+            require(
+                "ios 26.0 and later additionally enable" in visible_text_lower and "post-recording" in visible_text_lower,
+                f"{filename} must distinguish iOS 26 live recording from iOS 18 post-recording transcription",
+            )
+            require(
+                "at least two" in visible_text_lower
+                and "data-sharing" in visible_text_lower
+                and "cloud configuration" in visible_text_lower,
+                f"{filename} must state cross-meeting review's meeting, consent, and cloud configuration requirements",
+            )
+            require(
+                "requires ios 26.0" not in visible_text_lower
+                and "full workflow requires ios 26" not in visible_text_lower,
+                f"{filename} must not imply that the full app workflow requires iOS 26",
+            )
+        require("cloudModelRequired" in visible_text,
+                f"{filename} must state that Local AI routes cannot satisfy cross-meeting review")
+
         documents = [json.loads(part) for part in page.json_ld_parts]
         graph = [item for document in documents for item in document.get("@graph", [])]
         types = {item.get("@type") for item in graph}
