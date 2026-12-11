@@ -97,7 +97,15 @@ h1, h2, h3, h4 {
   text-decoration: none;
   font-size: 0.9rem;
   transition: color 0.2s ease;
-  margin-left: 1.5rem;
+  margin-left: 0;
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  min-width: 0;
 }
 
 .nav-links a:hover {
@@ -928,6 +936,24 @@ h1, h2, h3, h4 {
   }
 }
 
+@media (min-width: 561px) and (max-width: 767px) {
+  .navbar {
+    padding: 0.9rem 1rem;
+  }
+
+  .nav-links {
+    gap: 0.5rem;
+  }
+
+  .nav-links a {
+    font-size: 0.82rem;
+  }
+
+  .nav-links button {
+    padding: 6px 7px !important;
+  }
+}
+
 @media (max-width: 560px) {
   .navbar {
     flex-wrap: wrap;
@@ -944,7 +970,8 @@ h1, h2, h3, h4 {
     flex: 1 0 100%;
     width: 100%;
     justify-content: space-between;
-    gap: 0.4rem !important;
+    gap: 0.125rem !important;
+    flex-wrap: nowrap;
   }
 
   .nav-links a {
@@ -952,13 +979,18 @@ h1, h2, h3, h4 {
     align-items: center;
     min-height: 44px;
     margin-left: 0;
-    font-size: 0.82rem;
+    font-size: 0.72rem;
     white-space: nowrap;
+  }
+
+  .nav-links a.nav-lang-link {
+    padding: 5px 6px;
   }
 
   .nav-links button {
     min-height: 44px;
-    padding: 8px 10px !important;
+    padding: 5px 6px !important;
+    font-size: 0.72rem;
     white-space: nowrap;
   }
 

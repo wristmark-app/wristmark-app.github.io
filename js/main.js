@@ -3,6 +3,7 @@ const translations = {
     nav: {
       brand: "时扣",
       support: "获得支持",
+      workflowGuide: "使用指南",
       download: "下载",
       privacy: "隐私安全"
     },
@@ -98,6 +99,7 @@ const translations = {
     nav: {
       brand: "WristMark",
       support: "Support",
+      workflowGuide: "User Guide",
       download: "Download",
       privacy: "Privacy"
     },
