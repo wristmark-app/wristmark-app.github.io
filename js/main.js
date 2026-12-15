@@ -206,13 +206,13 @@ const workflowGuideLinks = {
 const pageMeta = {
   zh: {
     siteName: "时扣 WristMark",
-    title: "时扣 WristMark — Apple Watch 会议录音与离线转写",
-    description: "时扣 WristMark 是 Apple Watch 与 iPhone 配套的会议录音 App：在手表上录音并标记重点，在 iPhone 本地离线转写、打开对应原文引用核对负责人和截止时间，再分享带引文纪要或保存后续事项。"
+    title: "时扣 WristMark — Apple Watch 私密会议录音、离线转写与行动纪要",
+    description: "时扣 WristMark 是专为 Apple Watch 与 iPhone 打造的私密会议录音与纪要助手：抬腕独立录音并用双指互点标记重点，回到 iPhone 后本地离线转写音频不上传，支持打开原文引用核对负责人与截止时间，生成带引文会议纪要、提醒与日历草稿，让每次会议决定真正落地。"
   },
   en: {
     siteName: "WristMark",
-    title: "WristMark - Wrist Recording, Offline Transcription, and Actionable Meeting Notes",
-    description: "A private meeting companion for iPhone and your watch. Record key moments, transcribe offline, open transcript citations to verify owners and due dates, and share cited notes or save approved follow-ups."
+    title: "WristMark — Watch Recording & Offline Meeting Notes",
+    description: "Private meeting companion for Apple Watch and iPhone: record from your wrist, transcribe offline on device, verify cited owners, and save follow-ups."
   }
 };
 
