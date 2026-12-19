@@ -65,16 +65,21 @@ class SEOHTMLParser(HTMLParser):
         self.app_languages = []
         self.cross_promo_langs = []
         self.json_ld_parts = []
+        self.site_nav_links = []
+        self.data_workflow_guide_links = []
         self._in_title = False
         self._in_script = False
         self._in_style = False
         self._in_json_ld = False
         self._current_json_ld = []
+        self._in_site_nav = False
 
     def handle_starttag(self, tag, raw_attrs):
         attrs = dict(raw_attrs)
         if tag == "html":
             self.html_lang = attrs.get("lang", "")
+        elif tag == "nav":
+            self._in_site_nav = attrs.get("id") == "site-nav"
         elif tag == "title":
             self._in_title = True
         elif tag == "style":
@@ -120,7 +125,12 @@ class SEOHTMLParser(HTMLParser):
             self.app_languages.append(attrs["data-app-language"])
 
         if tag == "a" and attrs.get("href"):
-            self.link_hrefs.append(attrs["href"])
+            href = attrs["href"]
+            self.link_hrefs.append(href)
+            if self._in_site_nav:
+                self.site_nav_links.append((href, attrs.get("aria-current", "")))
+            if "data-workflow-guide-link" in attrs:
+                self.data_workflow_guide_links.append(href)
         if "data-app-directory-link" in attrs:
             self.app_links.append(
                 (
@@ -161,6 +171,8 @@ class SEOHTMLParser(HTMLParser):
                 self.json_ld_parts.append("".join(self._current_json_ld))
                 self._in_json_ld = False
                 self._current_json_ld = []
+        elif tag == "nav" and self._in_site_nav:
+            self._in_site_nav = False
 
 
 def require(condition, message):
@@ -401,11 +413,20 @@ def check_bilingual_workflow_guides(pages):
         filename = PAGES[route]
         expected_lang = PAGE_LANGUAGES[route]
         canonical = expected_canonical(route)
+        expected_nav_route = (
+            "/watch-to-iphone-workflow.html"
+            if route == "/watch-to-iphone-workflow.html"
+            else "/en/watch-to-iphone-workflow.html"
+        )
 
         require(page.alternates == expected_alternates, f"{filename} hreflang alternates are incomplete or mismatched")
         require(
             expected_switch_hrefs[route] in page.link_hrefs,
             f"{filename} is missing in-page language switch link to {expected_switch_hrefs[route]}",
+        )
+        require(
+            any(href == expected_nav_route and aria_current == "page" for href, aria_current in page.site_nav_links),
+            f"{filename} site navigation is missing the current-page User Guide link",
         )
         require("hddevteam-cross-promo" in page.ids, f"{filename} is missing HDDevTeam cross-promo nav")
         require(page.cross_promo_langs == [expected_lang], f"{filename} cross-promo data-lang should be {expected_lang}")
@@ -474,9 +495,20 @@ def check_bilingual_workflow_guides(pages):
         faq = next(item for item in graph if item.get("@type") == "FAQPage")
         require(len(faq.get("mainEntity", [])) >= 4, f"{filename} FAQPage JSON-LD should include verified questions")
 
+    index_page = pages["/"]
     require(
-        "watch-to-iphone-workflow.html" in pages["/"].link_hrefs,
-        "index.html must link to watch-to-iphone-workflow.html",
+        "watch-to-iphone-workflow.html" in [href for href, _ in index_page.site_nav_links],
+        "index.html site navigation must link to watch-to-iphone-workflow.html",
+    )
+    require(
+        "watch-to-iphone-workflow.html" in index_page.data_workflow_guide_links,
+        "index.html User Guide link must use the workflow guide language-switch mechanism",
+    )
+    main_js = (ROOT / "js" / "main.js").read_text(encoding="utf-8")
+    require(
+        'zh: "watch-to-iphone-workflow.html"' in main_js
+        and 'en: "en/watch-to-iphone-workflow.html"' in main_js,
+        "workflowGuideLinks must contain the correct Chinese and English guide URLs",
     )
     require(
         "en/watch-to-iphone-workflow.html" in pages["/support.html"].link_hrefs,
