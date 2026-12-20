@@ -39,6 +39,7 @@ SITEMAP_NAMESPACE = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 ENGLISH_COPY_RESTRICTION = re.compile(r"[\u3400-\u9fff\uf900-\ufaff()（）]")
 CHINESE_PARENTHETICAL_LATIN = re.compile(r"[（(][^）)]*[A-Za-z][^）)]*[）)]")
 CROSS_PROMO_SCRIPT = "https://hddevteam.github.io/assets/js/cross-promo.js"
+SUPPORT_ZH_TROUBLESHOOTING_HREF = "watch-to-iphone-workflow.html#faq"
 
 
 class SEOHTMLParser(HTMLParser):
@@ -61,6 +62,7 @@ class SEOHTMLParser(HTMLParser):
         self.data_labels = []
         self.app_icons = []
         self.visible_text_parts = []
+        self.zh_hans_paragraphs = []
         self.app_links = []
         self.app_languages = []
         self.cross_promo_langs = []
@@ -73,6 +75,9 @@ class SEOHTMLParser(HTMLParser):
         self._in_json_ld = False
         self._current_json_ld = []
         self._in_site_nav = False
+        self._in_zh_p = False
+        self._current_zh_p_links = []
+        self._current_zh_p_text_indices = []
 
     def handle_starttag(self, tag, raw_attrs):
         attrs = dict(raw_attrs)
@@ -101,6 +106,15 @@ class SEOHTMLParser(HTMLParser):
                 self.canonicals.append(attrs.get("href", ""))
             if "alternate" in rels and attrs.get("hreflang"):
                 self.alternates.setdefault(attrs["hreflang"], []).append(attrs.get("href", ""))
+        elif tag == "p":
+            if self._in_zh_p:
+                self._in_zh_p = False
+                self._current_zh_p_links = []
+                self._current_zh_p_text_indices = []
+            if attrs.get("lang") == "zh-Hans":
+                self._in_zh_p = True
+                self._current_zh_p_links = []
+                self._current_zh_p_text_indices = []
         elif tag == "h1":
             self.h1_count += 1
         elif tag == "h3":
@@ -124,13 +138,16 @@ class SEOHTMLParser(HTMLParser):
         elif "data-app-language" in attrs:
             self.app_languages.append(attrs["data-app-language"])
 
-        if tag == "a" and attrs.get("href"):
-            href = attrs["href"]
-            self.link_hrefs.append(href)
-            if self._in_site_nav:
-                self.site_nav_links.append((href, attrs.get("aria-current", "")))
-            if "data-workflow-guide-link" in attrs:
-                self.data_workflow_guide_links.append(href)
+        if tag == "a":
+            if self._in_zh_p:
+                self._current_zh_p_links.append(attrs.get("href", ""))
+            if attrs.get("href"):
+                href = attrs["href"]
+                self.link_hrefs.append(href)
+                if self._in_site_nav:
+                    self.site_nav_links.append((href, attrs.get("aria-current", "")))
+                if "data-workflow-guide-link" in attrs:
+                    self.data_workflow_guide_links.append(href)
         if "data-app-directory-link" in attrs:
             self.app_links.append(
                 (
@@ -158,10 +175,22 @@ class SEOHTMLParser(HTMLParser):
         if self._in_json_ld:
             self._current_json_ld.append(data)
         if not self._in_script and not self._in_style:
+            if self._in_zh_p:
+                self._current_zh_p_text_indices.append(len(self.visible_text_parts))
             self.visible_text_parts.append(data)
 
     def handle_endtag(self, tag):
-        if tag == "title":
+        if tag == "p" and self._in_zh_p:
+            self.zh_hans_paragraphs.append(
+                {
+                    "links": self._current_zh_p_links,
+                    "text_indices": self._current_zh_p_text_indices,
+                }
+            )
+            self._in_zh_p = False
+            self._current_zh_p_links = []
+            self._current_zh_p_text_indices = []
+        elif tag == "title":
             self._in_title = False
         elif tag == "style":
             self._in_style = False
@@ -201,6 +230,23 @@ def extract_json_strings(value):
         for key, item in value.items():
             if not key.startswith("@"):
                 yield from extract_json_strings(item)
+
+
+def exempt_zh_hans_text_indices(filename, page):
+    if filename != "support.html":
+        return set()
+    matching = [
+        paragraph
+        for paragraph in page.zh_hans_paragraphs
+        if paragraph["links"] == [SUPPORT_ZH_TROUBLESHOOTING_HREF]
+    ]
+    require(
+        len(matching) <= 1,
+        f"{filename} may contain at most one zh-Hans troubleshooting paragraph",
+    )
+    if not matching:
+        return set()
+    return set(matching[0]["text_indices"])
 
 
 def check_page(route, filename):
@@ -260,6 +306,12 @@ def check_page(route, filename):
     json_ld_docs = [json.loads(part) for part in page.json_ld_parts]
 
     if expected_lang == "en":
+        exempt_indices = exempt_zh_hans_text_indices(filename, page)
+        checked_visible_text = [
+            text
+            for index, text in enumerate(page.visible_text_parts)
+            if index not in exempt_indices
+        ]
         json_ld_strings = [
             text
             for doc in json_ld_docs
@@ -271,7 +323,7 @@ def check_page(route, filename):
                 description,
                 *page.meta_by_name.values(),
                 *page.meta_by_property.values(),
-                *page.visible_text_parts,
+                *checked_visible_text,
                 *page.image_alts,
                 *page.aria_labels,
                 *page.data_labels,
