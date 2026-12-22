@@ -43,7 +43,8 @@ const translations = {
       import: {
         tag: "会议行动整理",
         title: "从纪要到下一步行动",
-        desc: "用本机 Local AI 或你配置的 AI 端点生成纪要，再把负责人、截止时间和安排整理成可编辑的后续事项。"
+        desc: "用本机 Local AI 或你配置的 AI 端点生成纪要，再把负责人、截止时间和安排整理成可编辑的后续事项。",
+        note: "在 iPhone 上保持时扣打开并生成会议纪要，纪要会自动带上标题和标签，之后更容易找到这场会。"
       },
       reminders: {
         tag: "后续提醒",
@@ -139,7 +140,8 @@ const translations = {
       import: {
         tag: "Actionable meeting notes",
         title: "Turn meeting notes into next steps",
-        desc: "Generate notes with on-device Local AI or your configured endpoint, then turn owners, due dates, and plans into editable follow-ups."
+        desc: "Generate notes with on-device Local AI or your configured endpoint, then turn owners, due dates, and plans into editable follow-ups.",
+        note: "Keep WristMark open on your iPhone while it generates a meeting summary, and it will add a title and tags so you can find it later."
       },
       reminders: {
         tag: "Follow-up reminders",
