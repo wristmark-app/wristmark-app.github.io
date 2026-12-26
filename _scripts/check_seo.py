@@ -40,6 +40,26 @@ ENGLISH_COPY_RESTRICTION = re.compile(r"[\u3400-\u9fff\uf900-\ufaff()（）]")
 CHINESE_PARENTHETICAL_LATIN = re.compile(r"[（(][^）)]*[A-Za-z][^）)]*[）)]")
 CROSS_PROMO_SCRIPT = "https://hddevteam.github.io/assets/js/cross-promo.js"
 SUPPORT_ZH_TROUBLESHOOTING_HREF = "watch-to-iphone-workflow.html#faq"
+SUPPORT_ZH_INTELLIGENT_REPLACE_ID = "intelligent-replace-zh"
+SUPPORT_ZH_INTELLIGENT_REPLACE_HEADING = "用于转录清理的智能替换"
+HTML_VOID_ELEMENTS = frozenset(
+    {
+        "area",
+        "base",
+        "br",
+        "col",
+        "embed",
+        "hr",
+        "img",
+        "input",
+        "link",
+        "meta",
+        "param",
+        "source",
+        "track",
+        "wbr",
+    }
+)
 
 
 class SEOHTMLParser(HTMLParser):
@@ -63,6 +83,8 @@ class SEOHTMLParser(HTMLParser):
         self.app_icons = []
         self.visible_text_parts = []
         self.zh_hans_paragraphs = []
+        self.intelligent_replace_zh_ids = []
+        self.intelligent_replace_zh_sections = []
         self.app_links = []
         self.app_languages = []
         self.cross_promo_langs = []
@@ -78,9 +100,47 @@ class SEOHTMLParser(HTMLParser):
         self._in_zh_p = False
         self._current_zh_p_links = []
         self._current_zh_p_text_indices = []
+        self._current_zh_section = None
+        self._target_tag_stack = []
+        self._in_zh_section_h2 = False
+        self._current_zh_section_h2_parts = []
 
     def handle_starttag(self, tag, raw_attrs):
         attrs = dict(raw_attrs)
+        element_id = attrs.get("id")
+        if element_id == SUPPORT_ZH_INTELLIGENT_REPLACE_ID:
+            self.intelligent_replace_zh_ids.append((tag, attrs.get("lang", "")))
+
+        if self._current_zh_section is not None:
+            is_direct_child = len(self._target_tag_stack) == 1
+            if "lang" in attrs and attrs["lang"] != "zh-Hans":
+                self._current_zh_section["mixed_lang_attrs"].append((tag, attrs["lang"]))
+            if tag in ("script", "style"):
+                self._current_zh_section["has_script_or_style"] = True
+            if tag == "section" and element_id == SUPPORT_ZH_INTELLIGENT_REPLACE_ID:
+                self._current_zh_section["malformed"] = True
+            if is_direct_child:
+                self._current_zh_section["child_tags"].append(tag)
+                if tag == "h2":
+                    self._in_zh_section_h2 = True
+                    self._current_zh_section_h2_parts = []
+            if tag not in HTML_VOID_ELEMENTS:
+                self._target_tag_stack.append(tag)
+        elif tag == "section" and element_id == SUPPORT_ZH_INTELLIGENT_REPLACE_ID:
+            self._current_zh_section = {
+                "lang": attrs.get("lang", ""),
+                "closed": False,
+                "malformed": False,
+                "text_indices": [],
+                "child_tags": [],
+                "heading_texts": [],
+                "mixed_lang_attrs": [],
+                "has_script_or_style": False,
+            }
+            self._target_tag_stack = [tag]
+            self._in_zh_section_h2 = False
+            self._current_zh_section_h2_parts = []
+
         if tag == "html":
             self.html_lang = attrs.get("lang", "")
         elif tag == "nav":
@@ -106,7 +166,7 @@ class SEOHTMLParser(HTMLParser):
                 self.canonicals.append(attrs.get("href", ""))
             if "alternate" in rels and attrs.get("hreflang"):
                 self.alternates.setdefault(attrs["hreflang"], []).append(attrs.get("href", ""))
-        elif tag == "p":
+        elif tag == "p" and self._current_zh_section is None:
             if self._in_zh_p:
                 self._in_zh_p = False
                 self._current_zh_p_links = []
@@ -161,9 +221,9 @@ class SEOHTMLParser(HTMLParser):
             self.aria_labels.append(attrs["aria-label"])
         if attrs.get("data-label"):
             self.data_labels.append(attrs["data-label"])
-        if attrs.get("id"):
-            self.ids.add(attrs["id"])
-            if attrs["id"] == "hddevteam-cross-promo":
+        if element_id:
+            self.ids.add(element_id)
+            if element_id == "hddevteam-cross-promo":
                 self.cross_promo_langs.append(attrs.get("data-lang", ""))
         if tag == "script" and attrs.get("type") == "application/ld+json":
             self._in_json_ld = True
@@ -175,11 +235,39 @@ class SEOHTMLParser(HTMLParser):
         if self._in_json_ld:
             self._current_json_ld.append(data)
         if not self._in_script and not self._in_style:
+            text_index = len(self.visible_text_parts)
             if self._in_zh_p:
-                self._current_zh_p_text_indices.append(len(self.visible_text_parts))
+                self._current_zh_p_text_indices.append(text_index)
+            if self._current_zh_section is not None:
+                self._current_zh_section["text_indices"].append(text_index)
+                if self._in_zh_section_h2:
+                    self._current_zh_section_h2_parts.append(data)
             self.visible_text_parts.append(data)
 
     def handle_endtag(self, tag):
+        if self._current_zh_section is not None:
+            if tag == "h2" and self._in_zh_section_h2:
+                self._current_zh_section["heading_texts"].append(
+                    "".join(self._current_zh_section_h2_parts).strip()
+                )
+                self._in_zh_section_h2 = False
+                self._current_zh_section_h2_parts = []
+            if self._target_tag_stack and self._target_tag_stack[-1] == tag:
+                self._target_tag_stack.pop()
+                if not self._target_tag_stack:
+                    self._current_zh_section["closed"] = True
+                    self.intelligent_replace_zh_sections.append(self._current_zh_section)
+                    self._current_zh_section = None
+            elif tag not in HTML_VOID_ELEMENTS:
+                self._current_zh_section["malformed"] = True
+                if tag == "section" and "section" in self._target_tag_stack:
+                    while self._target_tag_stack:
+                        if self._target_tag_stack.pop() == "section":
+                            break
+                    if not self._target_tag_stack:
+                        self.intelligent_replace_zh_sections.append(self._current_zh_section)
+                        self._current_zh_section = None
+
         if tag == "p" and self._in_zh_p:
             self.zh_hans_paragraphs.append(
                 {
@@ -202,6 +290,16 @@ class SEOHTMLParser(HTMLParser):
                 self._current_json_ld = []
         elif tag == "nav" and self._in_site_nav:
             self._in_site_nav = False
+
+    def close(self):
+        super().close()
+        if self._current_zh_section is not None:
+            self._current_zh_section["malformed"] = True
+            self.intelligent_replace_zh_sections.append(self._current_zh_section)
+            self._current_zh_section = None
+            self._target_tag_stack = []
+            self._in_zh_section_h2 = False
+            self._current_zh_section_h2_parts = []
 
 
 def require(condition, message):
@@ -232,6 +330,45 @@ def extract_json_strings(value):
                 yield from extract_json_strings(item)
 
 
+def exempt_intelligent_replace_zh_text_indices(filename, page):
+    if not page.intelligent_replace_zh_ids:
+        return set()
+    require(
+        len(page.intelligent_replace_zh_ids) == 1,
+        f"{filename} may contain at most one element with id {SUPPORT_ZH_INTELLIGENT_REPLACE_ID}",
+    )
+    require(
+        len(page.intelligent_replace_zh_sections) == 1,
+        f"{filename} #{SUPPORT_ZH_INTELLIGENT_REPLACE_ID} must be a single <section> element",
+    )
+    section = page.intelligent_replace_zh_sections[0]
+    require(
+        section["closed"] and not section["malformed"],
+        f"{filename} #{SUPPORT_ZH_INTELLIGENT_REPLACE_ID} section is malformed or unclosed",
+    )
+    require(
+        section["lang"] == "zh-Hans",
+        f"{filename} #{SUPPORT_ZH_INTELLIGENT_REPLACE_ID} section must declare lang=\"zh-Hans\"",
+    )
+    require(
+        not section["mixed_lang_attrs"],
+        f"{filename} #{SUPPORT_ZH_INTELLIGENT_REPLACE_ID} must not contain mixed lang attributes",
+    )
+    require(
+        not section["has_script_or_style"],
+        f"{filename} #{SUPPORT_ZH_INTELLIGENT_REPLACE_ID} must not contain script or style tags",
+    )
+    require(
+        section["heading_texts"] == [SUPPORT_ZH_INTELLIGENT_REPLACE_HEADING],
+        f"{filename} #{SUPPORT_ZH_INTELLIGENT_REPLACE_ID} must contain the expected Chinese heading",
+    )
+    require(
+        section["child_tags"] == ["h2", "p", "ul", "p"],
+        f"{filename} #{SUPPORT_ZH_INTELLIGENT_REPLACE_ID} must contain only the scoped heading, paragraphs, and list",
+    )
+    return set(section["text_indices"])
+
+
 def exempt_zh_hans_text_indices(filename, page):
     if filename != "support.html":
         return set()
@@ -244,9 +381,9 @@ def exempt_zh_hans_text_indices(filename, page):
         len(matching) <= 1,
         f"{filename} may contain at most one zh-Hans troubleshooting paragraph",
     )
-    if not matching:
-        return set()
-    return set(matching[0]["text_indices"])
+    exempt_indices = set(matching[0]["text_indices"]) if matching else set()
+    exempt_indices.update(exempt_intelligent_replace_zh_text_indices(filename, page))
+    return exempt_indices
 
 
 def check_page(route, filename):

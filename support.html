@@ -54,6 +54,32 @@
     <li>You can continue using your own OpenAI-compatible endpoint instead of offline AI if you prefer.</li>
   </ul>
 
+  <h2>Intelligent Replace for Transcript Cleanup</h2>
+  <p>In WristMark 3.1.0, you can open <strong>Intelligent Replace</strong> from a meeting where access is available, which may require Pro, to clean up transcripts and other text. Under <strong>Search in</strong>, you can choose <strong>Transcript</strong>, <strong>Polished transcript</strong>, <strong>Summary</strong>, or <strong>Current selection</strong>. Review the scope and preview carefully before applying changes.</p>
+  <ul>
+    <li>Select a model first, choose <strong>Transcript</strong> under <strong>Search in</strong>, and search for a whole extraneous phrase mistakenly captured in a transcript—for example, <strong>microphone test test</strong>—rather than a single repeated common word that might remove valid matches.</li>
+    <li>Review the returned matches and select only the exact unwanted sentence you want to change.</li>
+    <li>Tap <strong>Replace</strong> to proceed.</li>
+    <li>Choose your replacement mode: <strong>Exact</strong> mode performs replacements within the selected sentences without calling the model for the replacement step, while search and <strong>Smart</strong> mode may use the selected model. <strong>Smart</strong> mode can rewrite the entire selected sentence.</li>
+    <li>Leave <strong>Replace with</strong> blank to delete the selected matches.</li>
+    <li>Tap <strong>Apply</strong> to preview the changes first, review the exact selected sentence and wording, and tap <strong>Apply</strong> again to confirm.</li>
+  </ul>
+  <p>Intelligent Replace affects the selected sentences based on your chosen scope and matches; it does not edit or delete audio recordings, and it does not guarantee that the original transcript remains unchanged. Processing is not always local—if you use a third-party AI endpoint, model-based steps such as search or Smart mode send text and context to the endpoint you configure.</p>
+
+  <section id="intelligent-replace-zh" lang="zh-Hans">
+    <h2>用于转录清理的智能替换</h2>
+    <p>在 WristMark 3.1.0 中，你可以从支持<strong>智能替换</strong>的会议中打开该功能（可能需要 Pro），用于清理转录及其他文本。在<strong>查找范围</strong>中，可以选择<strong>转录</strong>、<strong>润色转录</strong>、<strong>摘要</strong>或<strong>当前选中文字</strong>。应用修改前，请仔细核对查找范围与预览结果。</p>
+    <ul>
+      <li>先选择模型；在<strong>查找范围</strong>中选择<strong>转录</strong>，并搜索转录中误录的整段多余短语——例如多余的“<strong>测试测试</strong>”整段短语——而不是可能误删有效内容的单个常见重复词。</li>
+      <li>查看返回的匹配结果，仔细核对并仅勾选需要修改的具体句子。</li>
+      <li>点击<strong>替换</strong>以继续。</li>
+      <li>选择替换模式：<strong>精确</strong>模式会在所选句子内执行替换，替换步骤不调用模型；搜索和<strong>智能</strong>模式可能会使用所选模型。<strong>智能</strong>模式可能会重写整个所选句子。</li>
+      <li>清空<strong>替换为</strong>（留空），即可删除所选匹配项。</li>
+      <li>点击<strong>应用</strong>先生成预览，核对受影响的具体句子与改动内容后，再次点击<strong>应用</strong>确认。</li>
+    </ul>
+    <p>智能替换会根据所选范围和匹配项作用于所选句子；它不会编辑或删除录音音频，也不保证原始转录内容保持不变。处理过程并非始终在本地执行——如果你使用第三方 AI 接口，搜索或智能模式等涉及模型的步骤会将文本和上下文发送到你配置的接口。</p>
+  </section>
+
   <h2>Privacy and Data</h2>
   <p>Speech transcription runs on device through Apple's system speech technology. Audio files are not uploaded to WristMark servers. If you configure a third-party AI endpoint, transcript text and meeting context are sent directly to the endpoint you choose.</p>
 
