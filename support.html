@@ -54,6 +54,32 @@
     <li>You can continue using your own OpenAI-compatible endpoint instead of offline AI if you prefer.</li>
   </ul>
 
+  <section id="portable-backup">
+    <h2>How to Export a Portable Backup</h2>
+    <p>In WristMark 3.1.0, you can create a portable <strong>.wmb</strong> backup file to keep important meetings safe instead of replacing local records.</p>
+    <ul>
+      <li>Wait until Apple Watch recordings finish syncing to iPhone before exporting.</li>
+      <li>Open <strong>Settings</strong>, go to <strong>Data Management</strong>, and tap <strong>Export Data</strong> to generate a <strong>.wmb</strong> backup file.</li>
+      <li>Store the exported <strong>.wmb</strong> file in a safe place.</li>
+      <li>The backup includes meeting history along with referenced and available audio files and briefing images. It does not include API keys, local AI models, or caches.</li>
+      <li>If you only want to add missing meetings later, choose <strong>Import</strong>. Overwrite replaces records with the same ID, while Replace deletes all local meeting data first. Do not try Overwrite or Replace just for testing.</li>
+      <li>A selected backup may not contain all audio files. Check meeting counts and audio playback before relying on it.</li>
+    </ul>
+  </section>
+
+  <section id="portable-backup-zh" lang="zh-Hans">
+    <h2>如何导出便携备份</h2>
+    <p>在 WristMark 3.1.0 中，你可以创建便携的 <strong>.wmb</strong> 备份文件来保管重要会议，而不是直接替换本地记录。</p>
+    <ul>
+      <li>导出前，请先等待 Apple Watch 录音同步到 iPhone 完成。</li>
+      <li>打开<strong>设置</strong>，进入<strong>数据管理</strong>，点击<strong>导出数据</strong>即可生成 <strong>.wmb</strong> 备份文件。</li>
+      <li>将导出的 <strong>.wmb</strong> 文件妥善保管。</li>
+      <li>备份内容包括会议历史，以及实际引用且可用的音频和简报图片；不包含 API Key、本地模型或缓存。</li>
+      <li>如果日后只想补充缺失会议，请选择<strong>导入</strong>。覆盖会按相同 ID 替换记录，而替换会先删除全部本地会议数据；不建议尝试覆盖或替换作为测试。</li>
+      <li>所选备份可能不含全部音频，使用前请先核对会议数量和回放情况。</li>
+    </ul>
+  </section>
+
   <h2>Intelligent Replace for Transcript Cleanup</h2>
   <p>In WristMark 3.1.0, you can open <strong>Intelligent Replace</strong> from a meeting where access is available, which may require Pro, to clean up transcripts and other text. Under <strong>Search in</strong>, you can choose <strong>Transcript</strong>, <strong>Polished transcript</strong>, <strong>Summary</strong>, or <strong>Current selection</strong>. Review the scope and preview carefully before applying changes.</p>
   <ul>
